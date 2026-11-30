@@ -62,4 +62,4 @@ Webブラウザの既定フォントに青磁を指定すると、サイト側�
 
 OTF版のフォントとSafari用CSS内のフォントは、SIL Open Font License 1.1で配布します。著作権表示とライセンス原文は `OFL.txt` に、素材の配布元とSHA-256は配布ZIPの `素材の出典.json` に記載します。 [OFL.txt](OFL.txt)
 
-青磁に関する質問や不具合の報告は、GitHub Issuesで受け付けます。 [Issues](https://github.com/metasta/seiji-fonts/issues)
+青磁に関する質問や不具合の報告は、GitHub Issuesにお寄せください。 [Issues](https://github.com/metasta/seiji-fonts/issues)
