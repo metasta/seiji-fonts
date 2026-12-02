@@ -4,7 +4,7 @@
 
 Seiji is a family of Japanese typefaces for setting text in traditional kanji forms. Seiji Mincho, Seiji Gothic, and Seiji Maru Gothic each come in Regular and Bold.
 
-[Download the fonts](https://github.com/metasta/seiji-fonts/releases)
+[Specimens and live preview (Japanese)](https://metasta.github.io/back-in-type-continued/seiji/) · [Download the fonts](https://github.com/metasta/seiji-fonts/releases)
 
 ![The sentence 「北国の夏の夜明けは静かである。」 in all six Seiji fonts](seiji-specimen.png)
 

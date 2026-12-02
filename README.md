@@ -4,7 +4,7 @@
 
 青磁（せいじ）は、日本語を正字で組むための書体です。青磁明朝・青磁ゴシック・青磁丸ゴシックに、それぞれRegularとBoldがあります。
 
-[フォントをダウンロード](https://github.com/metasta/seiji-fonts/releases)
+[書体を見る・試し書き](https://metasta.github.io/back-in-type-continued/seiji/) · [フォントをダウンロード](https://github.com/metasta/seiji-fonts/releases)
 
 ![「北国の夏の夜明けは静かである。」を青磁の6書体で組んだ見本](seiji-specimen.png)
 
