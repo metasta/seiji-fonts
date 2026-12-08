@@ -37,8 +37,8 @@ def variation_sequences(font):
             for selector, records in table.uvsDict.items() for base, glyph in records}
 
 
-def core_codepoints(font, extra_core_codepoints=()):
-    """Return non-Han except Hangul, calt dependencies, UVS and explicit additions."""
+def core_codepoints(font):
+    """Return required non-Han, calt dependencies, UVS and canonical Han pairs."""
     cmap = font.getBestCmap()
     if cmap is None:
         raise PartitionError("Unicode cmap is missing")
@@ -56,15 +56,7 @@ def core_codepoints(font, extra_core_codepoints=()):
     core.update(context_codepoints(font))
     for base, selector in variation_sequences(font):
         core.update((base, selector))
-    extra_core_codepoints = set(extra_core_codepoints)
-    if any(not isinstance(point, int) or isinstance(point, bool)
-           or not 0 <= point <= 0x10FFFF for point in extra_core_codepoints):
-        raise ValueError("extra core contains an invalid Unicode codepoint")
-    core.update(set(extra_core_codepoints) & cmap.keys())
     return core
-
-
-required_core_codepoints = core_codepoints
 
 
 def unicode_range(points):
@@ -175,8 +167,7 @@ def _convert_subset(font, points):
 
 
 def subset_face(font, han_partitions, *, family_names=None, weight=None,
-                filename_prefix=None, duplicate_combining_marks=True,
-                extra_core_codepoints=()):
+                filename_prefix=None, duplicate_combining_marks=True):
     """Return an in-memory face bundle, leaving the input TTFont unchanged.
 
     ``han_partitions`` is a list of disjoint codepoint sets covering every character outside core (Han and a single Hangul group). Core characters are removed before checking overlap.
@@ -193,9 +184,8 @@ def subset_face(font, han_partitions, *, family_names=None, weight=None,
     cmap = font.getBestCmap()
     if cmap is None:
         raise ValueError("Unicode cmap is missing")
-    extra_core_codepoints = set(extra_core_codepoints)
     analysis = analyze_context_dependencies(font)
-    core = core_codepoints(font, extra_core_codepoints)
+    core = core_codepoints(font)
     require_safe_split(font, set(analysis["codepoints"]), core_points=core)
     prefix = filename_prefix or font["name"].getDebugName(6)
     if not prefix or PREFIX.fullmatch(prefix) is None:
@@ -256,7 +246,6 @@ def subset_face(font, han_partitions, *, family_names=None, weight=None,
             "weight": weight, "assets": assets, "css": "\n".join(rules),
             "full_fallback": False,
             "core_codepoints": sorted(core),
-            "extra_core_codepoints": sorted(set(extra_core_codepoints) & cmap.keys()),
             "context_codepoints": analysis["codepoints"],
             "context_pattern_count": analysis["pattern_count"],
             "duplicate_combining_marks": duplicate_combining_marks,
@@ -264,7 +253,7 @@ def subset_face(font, han_partitions, *, family_names=None, weight=None,
 
 
 def build_subset_bundle(archive, version, output_dir, han_partitions, *,
-                        duplicate_combining_marks=True, extra_core_codepoints=()):
+                        duplicate_combining_marks=True):
     """Validate a release and write a separate ``output_dir/version`` bundle.
 
     This writes only the split CSS/manifest, split fonts and matching OFL. It
@@ -274,7 +263,6 @@ def build_subset_bundle(archive, version, output_dir, han_partitions, *,
     Existing output is accepted only when every generated file is identical.
     Partitions may also be a callable ``font -> list[set[int]]``; that policy is
     evaluated separately for each face, including a face's newly added Han.
-    Extra core characters are additive and may likewise be a callable per face.
     """
     if VERSION.fullmatch(version) is None:
         raise ValueError("expected a release tag such as v0.900")
@@ -295,12 +283,9 @@ def build_subset_bundle(archive, version, output_dir, han_partitions, *,
                 with TTFont(io.BytesIO(source)) as font:
                     try:
                         partitions = han_partitions(font) if callable(han_partitions) else han_partitions
-                        extra = (extra_core_codepoints(font) if callable(extra_core_codepoints)
-                                 else extra_core_codepoints)
                         face = subset_face(font, partitions, family_names=aliases,
                                            weight=weight, filename_prefix=name,
-                                           duplicate_combining_marks=duplicate_combining_marks,
-                                           extra_core_codepoints=extra)
+                                           duplicate_combining_marks=duplicate_combining_marks)
                     except (UnsupportedSplitProfile, PartitionError) as error:
                         digest = sha256(full)
                         filename = f"{name}-{digest[:16]}.woff2"

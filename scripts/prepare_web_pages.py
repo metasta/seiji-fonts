@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 from build_webfonts import FAMILIES, VERSION, WEIGHTS, build_bundle, sha256
 from build_subsets import build_subset_bundle
-from subset_policy import PROFILE, core_additions, japanese_partitions
+from subset_policy import PROFILE, japanese_partitions
 
 
 KEEP_RELEASES = 3
@@ -84,7 +84,7 @@ def add_subsets(archive, version, directory):
         return
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
-        build_subset_bundle(archive, version, root, japanese_partitions, extra_core_codepoints=core_additions)
+        build_subset_bundle(archive, version, root, japanese_partitions)
         bundle = root / version
         (bundle / "slices-LICENSE.txt").write_bytes((DATA_DIR / "LICENSE").read_bytes())
         (bundle / "slices-NOTICE.txt").write_bytes((DATA_DIR / "README.md").read_bytes())

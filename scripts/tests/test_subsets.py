@@ -128,15 +128,6 @@ class SubsetTests(unittest.TestCase):
             self.assertEqual(font.getBestCmap(), source_cmap)
             self.assertEqual(font.getGlyphOrder(), source_glyphs)
 
-    def test_extra_core_is_additive(self):
-        with self.font() as font:
-            base = subsets.core_codepoints(font)
-            result = subsets.subset_face(font, [HAN], extra_core_codepoints={0x8336})
-            self.assertEqual(set(result["core_codepoints"]), base | {0x8336})
-            core = next(asset for asset in result["assets"] if asset["label"] == "core")
-            self.assertIn(0x8336, core["codepoints"])
-            self.assertNotIn(0x5BA4, core["codepoints"])
-
     def test_compatibility_ideograph_and_canonical_target_share_core(self):
         # U+F900 has canonical decomposition U+8C48. They deliberately use
         # different geometric glyphs so a normalization target cannot disappear.
