@@ -26,6 +26,8 @@ The Seiji release ZIP includes CSS for Japanese page content. The guide explains
 
 [Chrome settings](https://support.google.com/chrome/answer/96810?hl=en) · [Firefox settings](https://support.mozilla.org/en-US/kb/change-fonts-and-colors-websites-use) · [Safari settings](https://support.apple.com/en-ie/guide/safari/ibrw1075/mac) · [WebKit’s tracking prevention](https://webkit.org/tracking-prevention/)
 
+To use Seiji on a website, load the stylesheet for the WOFF2 fonts. [Web font setup (Japanese)](docs/webfonts.md)
+
 ## Character coverage
 
 The 0.900 preview includes all 2,136 jōyō kanji, all 864 jinmeiyō kanji, and 20 kanji outside these two lists for direct input, for a total of 3,020 across all six fonts. The release ZIP includes the complete list in `収録漢字.txt`.
@@ -64,6 +66,6 @@ These documents are in Japanese.
 
 ## License and sources
 
-Seiji is distributed under the SIL Open Font License 1.1, including the fonts embedded in the Safari CSS. See `OFL.txt` for copyright notices and the license text. The release ZIP lists source URLs and SHA-256 hashes in `素材の出典.json`. [OFL.txt](OFL.txt)
+Seiji is distributed under the SIL Open Font License 1.1, including the fonts embedded in the Safari CSS and the WOFF2 web fonts. See `OFL.txt` for copyright notices and the license text. The release ZIP lists source URLs and SHA-256 hashes in `素材の出典.json`. [OFL.txt](OFL.txt)
 
 Questions and bug reports are welcome on GitHub. [Issues](https://github.com/metasta/seiji-fonts/issues)

@@ -1,0 +1,92 @@
+name: Publish Web Fonts
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (blank selects the newest release)
+        type: string
+        required: false
+
+concurrency:
+  group: seiji-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install font tools
+        run: python -m pip install -r scripts/webfonts-requirements.txt
+
+      - name: Select and download the release ZIP
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          tag="$REQUESTED_TAG"
+          if [[ -z "$tag" ]]; then
+            gh release list --exclude-drafts --limit 100 --json tagName --jq '.[].tagName' > release-tags.txt
+            tag=$(awk '/^v(0|[1-9][0-9]*)\.[0-9]{3}$/' release-tags.txt | sort -V | tail -n 1)
+          fi
+          if [[ ! "$tag" =~ ^v(0|[1-9][0-9]*)\.[0-9]{3}$ ]]; then
+            echo "Expected a Seiji release tag such as v0.900." >&2
+            exit 1
+          fi
+          if [[ $(gh release view "$tag" --json isDraft --jq '.isDraft') != false ]]; then
+            echo "Publish the release before preparing its Web fonts." >&2
+            exit 1
+          fi
+
+          version=${tag#v}
+          mkdir release
+          gh release download "$tag" --dir release \
+            --pattern "Seiji-${version}.zip" --pattern "Seiji-${version}-preview.zip"
+          archives=(release/*.zip)
+          if [[ ${#archives[@]} -ne 1 || ! -f "${archives[0]}" ]]; then
+            echo "Expected exactly one Seiji font ZIP for $tag." >&2
+            exit 1
+          fi
+          printf 'tag=%s\narchive=%s\n' "$tag" "${archives[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the Pages site
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_ARCHIVE: ${{ steps.release.outputs.archive }}
+        run: |
+          python scripts/prepare_web_pages.py --zip "$RELEASE_ARCHIVE" --version "$RELEASE_TAG" \
+            --output-dir _site --previous-pages 'https://metasta.github.io/seiji-fonts/web' \
+            --snapshot "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

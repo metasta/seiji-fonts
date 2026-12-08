@@ -26,6 +26,8 @@ Webブラウザの既定フォントに青磁を指定すると、サイト側�
 
 [Chromeの設定](https://support.google.com/chrome/answer/96810?hl=ja)・[Firefoxの設定](https://support.mozilla.org/ja/kb/change-fonts-and-colors-websites-use)・[Safariの詳細設定](https://support.apple.com/en-ie/guide/safari/ibrw1075/mac)・[WebKitのプライバシー保護](https://webkit.org/tracking-prevention/)
 
+Webページに青磁を組み込む場合は、WOFF2を参照する配信用CSSを利用できます。 [Webフォントの利用方法](docs/webfonts.md)
+
 ## 収録範囲
 
 増補先行版 0.900は、常用漢字の全2,136字、人名用漢字の全864字、両表に含まれない直接入力用の20字を収録します。6本のフォントに共通する計3,020字です。個々の漢字は、配布ZIPの `収録漢字.txt` で確認できます。
@@ -62,6 +64,6 @@ Webブラウザの既定フォントに青磁を指定すると、サイト側�
 
 ## 使用許諾と素材
 
-OTF版のフォントとSafari用CSS内のフォントは、SIL Open Font License 1.1で配布します。著作権表示とライセンス原文は `OFL.txt` に、素材の配布元とSHA-256は配布ZIPの `素材の出典.json` に記載します。 [OFL.txt](OFL.txt)
+OTF版のフォント、Safari用CSS内のフォント、Web配信用のWOFF2は、SIL Open Font License 1.1で配布します。著作権表示とライセンス原文は `OFL.txt` に、素材の配布元とSHA-256は配布ZIPの `素材の出典.json` に記載します。 [OFL.txt](OFL.txt)
 
 青磁に関する質問や不具合の報告は、GitHub Issuesにお寄せください。 [Issues](https://github.com/metasta/seiji-fonts/issues)
