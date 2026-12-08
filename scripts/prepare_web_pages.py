@@ -1,16 +1,20 @@
-"""Assemble a Pages snapshot while retaining fonts referenced by recent CSS."""
+"""Assemble a Pages snapshot, retaining published full fonts and split profiles."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
+import tempfile
 from pathlib import Path
-from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
 from build_webfonts import FAMILIES, VERSION, WEIGHTS, build_bundle, sha256
+from build_subsets import build_subset_bundle
+from subset_policy import PROFILE, japanese_partitions
 
 
 KEEP_RELEASES = 3
+MODES = ("split", "full")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DOCUMENTS = {"fonts.css", "manifest.json", "OFL.txt"}
 FONT_FILES = tuple(
@@ -18,6 +22,11 @@ FONT_FILES = tuple(
     for stem, _ in FAMILIES
     for style, _ in WEIGHTS
 )
+SUBSET_FONT = re.compile(
+    r"Seiji(?:Mincho|Gothic|MaruGothic)-(?:Regular|Bold)-(?:core|part[0-9]{3})-[0-9a-f]{16}\.woff2"
+)
+SPLIT_DOCUMENTS = {f"{PROFILE}.css", f"{PROFILE}.json", "slices-LICENSE.txt", "slices-NOTICE.txt"}
+DATA_DIR = Path(__file__).parent / "data" / "japanese-slices"
 
 
 def fetch(base_url, relative, snapshot=None):
@@ -26,42 +35,104 @@ def fetch(base_url, relative, snapshot=None):
         return response.read()
 
 
+def validate_receipt(version, receipt):
+    files = receipt["files"]
+    full_fonts = {name for name in files if any(pattern.fullmatch(name) for pattern in FONT_FILES)}
+    extras = files.keys() - DOCUMENTS - full_fonts
+    split_fonts = {name for name in extras if SUBSET_FONT.fullmatch(name)}
+    if (not VERSION.fullmatch(version) or not DIGEST.fullmatch(receipt["archive_sha256"])
+            or not DOCUMENTS <= files.keys() or len(full_fonts) != len(FONT_FILES)
+            or not all(sum(bool(pattern.fullmatch(name)) for name in full_fonts) == 1 for pattern in FONT_FILES)
+            or not all(isinstance(digest, str) and DIGEST.fullmatch(digest) for digest in files.values())
+            or (extras and extras - split_fonts != SPLIT_DOCUMENTS)):
+        raise ValueError(f"invalid Pages bundle for {version}")
+
+
 def previous_releases(base_url, snapshot):
     if base_url is None:
         return {}
-    try:
-        prior = json.loads(fetch(base_url, "latest.json", snapshot))
-    except HTTPError as error:
-        if error.code == 404:
-            return {}
-        raise
-
+    # An explicitly supplied existing site must have an index. Treating a 404
+    # as an initial build could silently discard previously published URLs.
+    prior = json.loads(fetch(base_url, "latest.json", snapshot))
     releases = prior["releases"]
-    if (prior["schema_version"] != 1 or not 1 <= len(releases) <= KEEP_RELEASES
-            or prior["version"] != next(iter(releases))):
+    if (prior["schema_version"] not in (1, 2) or not 1 <= len(releases) <= KEEP_RELEASES
+            or prior["version"] != next(iter(releases))
+            or ("mode" in prior and prior["mode"] not in MODES)):
         raise ValueError("invalid Pages release index")
     for version, receipt in releases.items():
-        files = receipt["files"]
-        font_names = files.keys() - DOCUMENTS
-        if (not VERSION.fullmatch(version) or not DIGEST.fullmatch(receipt["archive_sha256"])
-                or not DOCUMENTS <= files.keys() or len(font_names) != len(FONT_FILES)
-                or not all(sum(bool(pattern.fullmatch(name)) for name in font_names) == 1 for pattern in FONT_FILES)
-                or not all(DIGEST.fullmatch(digest) for digest in files.values())):
-            raise ValueError(f"invalid Pages bundle for {version}")
+        validate_receipt(version, receipt)
     return releases
 
 
 def restore_version(base_url, releases_dir, version, receipt):
     directory = releases_dir / version
     directory.mkdir(parents=True)
-    for filename, digest in receipt["files"].items():
+
+    def restore(item):
+        filename, digest = item
         data = fetch(base_url, f"releases/{version}/{filename}")
         if sha256(data) != digest:
             raise ValueError(f"published file hash does not match: {version}/{filename}")
         (directory / filename).write_bytes(data)
 
+    # Split profiles contain many small files. Keep concurrency bounded.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(restore, receipt["files"].items()))
 
-def prepare(archive, version, output, base_url, snapshot):
+
+def add_subsets(archive, version, directory):
+    """Add a new profile without replacing any published versioned URL."""
+    if (directory / f"{PROFILE}.css").exists():
+        return
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        build_subset_bundle(archive, version, root, japanese_partitions)
+        bundle = root / version
+        (bundle / "slices-LICENSE.txt").write_bytes((DATA_DIR / "LICENSE").read_bytes())
+        (bundle / "slices-NOTICE.txt").write_bytes((DATA_DIR / "README.md").read_bytes())
+        for source in sorted(bundle.iterdir()):
+            target = directory / source.name
+            if target.exists() and target.read_bytes() != source.read_bytes():
+                raise ValueError(f"cannot replace a published file: {version}/{source.name}")
+            if not target.exists():
+                target.write_bytes(source.read_bytes())
+
+
+def verify_split_references(directory, version):
+    """Reject snapshots whose CSS, manifest and files disagree, even if hashed."""
+    manifest = json.loads((directory / f"{PROFILE}.json").read_text(encoding="utf-8"))
+    expected = {f"{stem}-{style}.otf" for stem, _ in FAMILIES for style, _ in WEIGHTS}
+    faces = manifest["fonts"]
+    if (manifest["version"] != version or manifest["profile"] != PROFILE
+            or manifest["stylesheet"] != f"{PROFILE}.css" or len(faces) != len(expected)
+            or {face["source"] for face in faces} != expected):
+        raise ValueError("split manifest does not describe the six release faces")
+    assets = {}
+    for face in faces:
+        if not face["assets"]:
+            raise ValueError("split face has no assets")
+        for asset in face["assets"]:
+            name = asset["file"]
+            if not (SUBSET_FONT.fullmatch(name) or any(p.fullmatch(name) for p in FONT_FILES)):
+                raise ValueError("unsafe split asset name")
+            if name in assets:
+                raise ValueError("duplicate split asset")
+            data = (directory / name).read_bytes()
+            if len(data) != asset["bytes"] or sha256(data) != asset["sha256"]:
+                raise ValueError(f"split asset does not match its manifest: {name}")
+            assets[name] = asset
+    css = (directory / f"{PROFILE}.css").read_text(encoding="utf-8")
+    urls = re.findall(r'url\("\./([^"/]+)"\)', css)
+    if set(urls) != assets.keys() or len(urls) != css.count('url('):
+        raise ValueError("split CSS and manifest font references disagree")
+    actual = {p.name for p in directory.iterdir() if SUBSET_FONT.fullmatch(p.name)}
+    if actual != {name for name in assets if SUBSET_FONT.fullmatch(name)}:
+        raise ValueError("split manifest and published subset files disagree")
+
+
+def prepare(archive, version, output, base_url, snapshot, mode="split"):
+    if mode not in MODES:
+        raise ValueError("expected delivery mode split or full")
     if not VERSION.fullmatch(version):
         raise ValueError("expected a release tag such as v0.900")
     prior = previous_releases(base_url, snapshot)
@@ -73,14 +144,20 @@ def prepare(archive, version, output, base_url, snapshot):
     if version in prior:
         if prior[version]["archive_sha256"] != archive_hash:
             raise ValueError(f"the published release archive has changed: {version}")
-        selected = prior[version]
-        restore_version(base_url, releases_dir, version, selected)
+        restore_version(base_url, releases_dir, version, prior[version])
     else:
-        bundle = build_bundle(archive, version, releases_dir)
-        selected = {
-            "archive_sha256": archive_hash,
-            "files": {path.name: sha256(path.read_bytes()) for path in sorted(bundle.iterdir())},
-        }
+        build_bundle(archive, version, releases_dir)
+    directory = releases_dir / version
+    if mode == "split":
+        add_subsets(archive, version, directory)
+    has_split = (directory / f"{PROFILE}.css").exists()
+    if has_split:
+        verify_split_references(directory, version)
+    selected = {
+        "archive_sha256": archive_hash,
+        "files": {path.name: sha256(path.read_bytes()) for path in sorted(directory.iterdir())},
+    }
+    validate_receipt(version, selected)
     releases = {version: selected}
     for older, receipt in prior.items():
         if older == version or len(releases) == KEEP_RELEASES:
@@ -88,13 +165,20 @@ def prepare(archive, version, output, base_url, snapshot):
         restore_version(base_url, releases_dir, older, receipt)
         releases[older] = receipt
 
-    css = (releases_dir / version / "fonts.css").read_text(encoding="utf-8")
+    stylesheet = f"{PROFILE}.css" if mode == "split" else "fonts.css"
+    css = (directory / stylesheet).read_text(encoding="utf-8")
     css = css.replace('url("./', f'url("./releases/{version}/')
     css = css.replace("see OFL.txt", f"see releases/{version}/OFL.txt")
+    css = css.replace("see slices-LICENSE.txt", f"see releases/{version}/slices-LICENSE.txt")
     (web / "latest.css").write_text(css, encoding="utf-8")
-    index = {"schema_version": 1, "version": version, "releases": releases}
+    index = {"schema_version": 2, "version": version, "mode": mode, "releases": releases}
     (web / "latest.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     release_url = f"https://github.com/metasta/seiji-fonts/releases/tag/{version}"
+    mode_text = ("分割版（split）。ブラウザーはページで必要な部分だけを読み込みます。"
+                 if mode == "split" else "全収録版（full）。使用する書体・字重の全収録ファイルを読み込みます。")
+    split_links = (f'<li><a href="releases/{version}/{PROFILE}.css">版を固定する分割CSS</a></li>\n'
+                   f'<li><a href="releases/{version}/slices-LICENSE.txt">文字の分割データのライセンス</a></li>\n'
+                   if has_split else "")
     (web / "index.html").write_text(f"""<!doctype html>
 <html lang="ja">
 <meta charset="utf-8">
@@ -102,15 +186,16 @@ def prepare(archive, version, output, base_url, snapshot):
 <title>青磁のWebフォント</title>
 <h1>青磁のWebフォント</h1>
 <p>現在の配信版は <a href="{release_url}">{version}</a> です。</p>
+<p>現在の配信方式は{mode_text}</p>
 <ul>
 <li><a href="latest.css">最新版を参照するCSS</a></li>
-<li><a href="releases/{version}/fonts.css">版を固定するCSS</a></li>
+{split_links}<li><a href="releases/{version}/fonts.css">版を固定する全収録CSS</a></li>
 <li><a href="releases/{version}/OFL.txt">SIL Open Font License 1.1</a></li>
 <li><a href="https://github.com/metasta/seiji-fonts/blob/main/docs/webfonts.md">利用方法</a></li>
 </ul>
 </html>
 """, encoding="utf-8")
-    print(f"Pages snapshot: {version} ({', '.join(releases)})")
+    print(f"Pages snapshot: {version}, {mode} ({', '.join(releases)})")
 
 
 def main():
@@ -120,8 +205,9 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--previous-pages", help="public URL of the existing web directory")
     parser.add_argument("--snapshot", help="cache key for fetching the current release index")
+    parser.add_argument("--mode", choices=MODES, default="split", help="font delivery mode (default: split)")
     args = parser.parse_args()
-    prepare(args.zip, args.version, args.output_dir, args.previous_pages, args.snapshot)
+    prepare(args.zip, args.version, args.output_dir, args.previous_pages, args.snapshot, mode=args.mode)
 
 
 if __name__ == "__main__":

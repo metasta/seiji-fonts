@@ -9,6 +9,18 @@ on:
         description: Release tag to publish (blank selects the newest release)
         type: string
         required: false
+      mode:
+        description: Web font delivery mode
+        type: choice
+        required: true
+        default: split
+        options:
+          - split
+          - full
+      initial_snapshot:
+        description: First deployment only (do not restore a previous Pages site)
+        type: boolean
+        default: false
 
 concurrency:
   group: seiji-pages
@@ -32,6 +44,9 @@ jobs:
 
       - name: Install font tools
         run: python -m pip install -r scripts/webfonts-requirements.txt
+
+      - name: Check delivery migration
+        run: python -m unittest discover -s scripts/tests -v
 
       - name: Select and download the release ZIP
         id: release
@@ -68,9 +83,15 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           RELEASE_ARCHIVE: ${{ steps.release.outputs.archive }}
+          INITIAL_SNAPSHOT: ${{ inputs.initial_snapshot }}
+          DELIVERY_MODE: ${{ inputs.mode || 'split' }}
         run: |
+          previous_args=(--previous-pages 'https://metasta.github.io/seiji-fonts/web')
+          if [[ "$INITIAL_SNAPSHOT" == true ]]; then
+            previous_args=()
+          fi
           python scripts/prepare_web_pages.py --zip "$RELEASE_ARCHIVE" --version "$RELEASE_TAG" \
-            --output-dir _site --previous-pages 'https://metasta.github.io/seiji-fonts/web' \
+            --output-dir _site --mode "$DELIVERY_MODE" "${previous_args[@]}" \
             --snapshot "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - uses: actions/upload-pages-artifact@v5.0.0
