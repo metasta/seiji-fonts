@@ -14,6 +14,7 @@ from subset_policy import PROFILE, japanese_partitions
 
 
 KEEP_RELEASES = 3
+MODES = ("split", "full")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DOCUMENTS = {"fonts.css", "manifest.json", "OFL.txt"}
 FONT_FILES = tuple(
@@ -55,7 +56,8 @@ def previous_releases(base_url, snapshot):
     prior = json.loads(fetch(base_url, "latest.json", snapshot))
     releases = prior["releases"]
     if (prior["schema_version"] not in (1, 2) or not 1 <= len(releases) <= KEEP_RELEASES
-            or prior["version"] != next(iter(releases))):
+            or prior["version"] != next(iter(releases))
+            or ("mode" in prior and prior["mode"] not in MODES)):
         raise ValueError("invalid Pages release index")
     for version, receipt in releases.items():
         validate_receipt(version, receipt)
@@ -128,7 +130,9 @@ def verify_split_references(directory, version):
         raise ValueError("split manifest and published subset files disagree")
 
 
-def prepare(archive, version, output, base_url, snapshot):
+def prepare(archive, version, output, base_url, snapshot, mode="split"):
+    if mode not in MODES:
+        raise ValueError("expected delivery mode split or full")
     if not VERSION.fullmatch(version):
         raise ValueError("expected a release tag such as v0.900")
     prior = previous_releases(base_url, snapshot)
@@ -144,8 +148,11 @@ def prepare(archive, version, output, base_url, snapshot):
     else:
         build_bundle(archive, version, releases_dir)
     directory = releases_dir / version
-    add_subsets(archive, version, directory)
-    verify_split_references(directory, version)
+    if mode == "split":
+        add_subsets(archive, version, directory)
+    has_split = (directory / f"{PROFILE}.css").exists()
+    if has_split:
+        verify_split_references(directory, version)
     selected = {
         "archive_sha256": archive_hash,
         "files": {path.name: sha256(path.read_bytes()) for path in sorted(directory.iterdir())},
@@ -158,14 +165,20 @@ def prepare(archive, version, output, base_url, snapshot):
         restore_version(base_url, releases_dir, older, receipt)
         releases[older] = receipt
 
-    css = (directory / f"{PROFILE}.css").read_text(encoding="utf-8")
+    stylesheet = f"{PROFILE}.css" if mode == "split" else "fonts.css"
+    css = (directory / stylesheet).read_text(encoding="utf-8")
     css = css.replace('url("./', f'url("./releases/{version}/')
     css = css.replace("see OFL.txt", f"see releases/{version}/OFL.txt")
     css = css.replace("see slices-LICENSE.txt", f"see releases/{version}/slices-LICENSE.txt")
     (web / "latest.css").write_text(css, encoding="utf-8")
-    index = {"schema_version": 2, "version": version, "releases": releases}
+    index = {"schema_version": 2, "version": version, "mode": mode, "releases": releases}
     (web / "latest.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     release_url = f"https://github.com/metasta/seiji-fonts/releases/tag/{version}"
+    mode_text = ("分割版（split）。ブラウザーはページで必要な部分だけを読み込みます。"
+                 if mode == "split" else "全収録版（full）。使用する書体・字重の全収録ファイルを読み込みます。")
+    split_links = (f'<li><a href="releases/{version}/{PROFILE}.css">版を固定する分割CSS</a></li>\n'
+                   f'<li><a href="releases/{version}/slices-LICENSE.txt">文字の分割データのライセンス</a></li>\n'
+                   if has_split else "")
     (web / "index.html").write_text(f"""<!doctype html>
 <html lang="ja">
 <meta charset="utf-8">
@@ -173,18 +186,16 @@ def prepare(archive, version, output, base_url, snapshot):
 <title>青磁のWebフォント</title>
 <h1>青磁のWebフォント</h1>
 <p>現在の配信版は <a href="{release_url}">{version}</a> です。</p>
-<p>最新版のCSSは文字を分割したWOFF2を参照します。ブラウザーはページで必要な部分だけを読み込みます。</p>
+<p>現在の配信方式は{mode_text}</p>
 <ul>
 <li><a href="latest.css">最新版を参照するCSS</a></li>
-<li><a href="releases/{version}/{PROFILE}.css">版を固定する分割CSS</a></li>
-<li><a href="releases/{version}/fonts.css">版を固定する全収録CSS</a></li>
+{split_links}<li><a href="releases/{version}/fonts.css">版を固定する全収録CSS</a></li>
 <li><a href="releases/{version}/OFL.txt">SIL Open Font License 1.1</a></li>
-<li><a href="releases/{version}/slices-LICENSE.txt">文字の分割データのライセンス</a></li>
 <li><a href="https://github.com/metasta/seiji-fonts/blob/main/docs/webfonts.md">利用方法</a></li>
 </ul>
 </html>
 """, encoding="utf-8")
-    print(f"Pages snapshot: {version} ({', '.join(releases)})")
+    print(f"Pages snapshot: {version}, {mode} ({', '.join(releases)})")
 
 
 def main():
@@ -194,8 +205,9 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--previous-pages", help="public URL of the existing web directory")
     parser.add_argument("--snapshot", help="cache key for fetching the current release index")
+    parser.add_argument("--mode", choices=MODES, default="split", help="font delivery mode (default: split)")
     args = parser.parse_args()
-    prepare(args.zip, args.version, args.output_dir, args.previous_pages, args.snapshot)
+    prepare(args.zip, args.version, args.output_dir, args.previous_pages, args.snapshot, mode=args.mode)
 
 
 if __name__ == "__main__":
