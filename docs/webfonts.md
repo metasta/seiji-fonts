@@ -16,19 +16,39 @@ Webページで青磁を表示するには、HTMLの `head` で次のCSSを読�
 
 既存の長雨との互換性のため、`Nagame Seiji` と `Nagame Seiji Sans` も指定できます。読み込まれるフォントは、それぞれ青磁明朝と青磁ゴシックです。
 
-Web版の収録範囲とOpenType機能は、対応する版のOTFと共通です。公開中の版と使用許諾は配信ページで確認できます。 [青磁のWeb配信](https://metasta.github.io/seiji-fonts/web/)・[SIL Open Font License 1.1](../OFL.txt)
+Web版の収録範囲とOpenType機能は、対応する版のOTFと共通です。分割CSSでは、ブラウザーがページに必要な文字を含むファイルだけを読み込みます。HTMLや `font-family` の指定を変える必要はありません。公開中の版と使用許諾は配信ページで確認できます。 [青磁のWeb配信](https://metasta.github.io/seiji-fonts/web/)・[SIL Open Font License 1.1](../OFL.txt)
+
+## 文字の分割
+
+`latest.css` は、書体と字重ごとに、基本ファイルと漢字の分割ファイルを参照します。基本ファイルには仮名・欧文・約物のほか、文脈依存の字形選択に必要な文字と、収録済みの異体字シーケンスをまとめています。たとえば「花弁」の字形を選ぶ規則が、ファイルの境界で働かなくなることを防ぎます。縦組み用の字形、字幅、縦方向のメトリクス、使用許諾の情報も保持します。結合文字は各ファイルにも収録し、漢字と結合文字を同じフォントで組めるようにしています。韓国語の文字は一つの専用ファイルにまとめ、日本語だけのページでは読み込みません。
+
+長めの本文に使う明朝Regularは、高頻度の漢字を多めに基本ファイルへ入れています。他の書体・字重は短い見出しやUIでの使用も考慮し、基本ファイルを小さく保ちます。分け方は固定された外部データに基づき、特定のブログの本文から学習しません。
+
+漢字の分け方には、Google Fontsで公開されている日本語の分割データを利用しています。分割データはApache License 2.0、青磁のフォント自体は従来どおりSIL Open Font License 1.1です。出典とライセンスは `scripts/data/japanese-slices/` にあります。
+
+ページ内の文字の種類が多いと、必要なファイルも増えます。分割は、すべてのページで必ず通信量が減ることを保証するものではありません。字形の安全性を確認できないOpenType機能が将来追加された場合、その書体・字重には全収録のWOFF2を使い、理由を分割版のマニフェストに記録します。配布ZIPの検証失敗や不正なフォント情報は、配信処理の失敗として扱います。
+
+### 版を固定する場合
+
+分割版を固定する場合は、次のように指定します。
+
+```html
+<link rel="stylesheet" href="https://metasta.github.io/seiji-fonts/web/releases/v0.900/split-v1.css">
+```
+
+既存の `releases/v0.900/fonts.css` は全収録版のまま保持します。分割版へ切り替えても、以前のCSSが参照していた全収録ファイルは置き換えません。分割方法を変える場合は `split-v2` のように別の名前で追加します。
 
 ## 配信の運用
 
 リリースには、先に配布ZIPを添付します。先行版は `Seiji-0.900-preview.zip`、正式版は `Seiji-1.000.zip` のような名前です。リリースを公開すると、Actionsの **Publish Web Fonts** がWOFF2を生成し、GitHub Pagesへ公開します。対象は先行版を含む公開済みリリースで、通常はタグの版番号が最大の版を配信します。
 
-GitHub Pagesには、公開中の版と直近の配信版2つまでを収録します。古いCSSがキャッシュに残った場合も、そのCSSが指定する直前のWOFF2を取得できます。配信版を戻すには **Run workflow** で対象のタグを指定します。公開後は `latest.css` の表示と、少なくとも明朝・ゴシックのWOFF2の読み込みを確認します。
+GitHub Pagesには、公開中の版と直近の配信版2つまでを収録します。古いCSSがキャッシュに残った場合も、そのCSSが指定する直前のWOFF2を取得できます。配信版を戻すには **Run workflow** で対象のタグを指定します。公開後は `latest.css` の表示と、少なくとも明朝・ゴシックのWOFF2の読み込みを確認します。分割版の `split-v1.json` では、各ファイルの収録範囲・容量・ハッシュと、全収録版へ戻した書体の理由を確認できます。
 
 ### 初回の設定
 
 1. リポジトリの **Settings → Pages** で **Source** に **GitHub Actions** を指定します。
 2. **Settings → Environments → github-pages** に配備元の制限がある場合は、**Deployment branches and tags** を **No restriction** にします。リリース公開の処理はタグから、手動実行は `main` から開始します。
-3. **Actions → Publish Web Fonts → Run workflow** でブランチ `main` とタグ `v0.900` を指定します。
+3. **Actions → Publish Web Fonts → Run workflow** でブランチ `main` とタグ `v0.900` を指定します。まだWeb配信を一度も公開していない場合だけ、**initial_snapshot** をONにします。配信済みのサイトがある場合はOFFのままにします。既存サイトの配信履歴を取得できない場合、処理は公開前に停止します。
 4. 配信ページとCSSを開き、別ドメインのページからWOFF2を読み込めることを確認します。その後、長雨の固定CSSを参照する版を配布します。
 
 [GitHub Pagesの公開元の設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)・[リリース公開のイベント](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release)
