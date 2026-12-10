@@ -30,9 +30,9 @@ To use Seiji on a website, load the stylesheet for the WOFF2 fonts. [Web font se
 
 ## Character coverage
 
-The 0.900 preview includes all 2,136 jōyō kanji, all 864 jinmeiyō kanji, and 20 kanji outside these two lists for direct input, for a total of 3,020 across all six fonts. The release ZIP includes the complete list in `収録漢字.txt`.
+The 0.950 preview includes all jōyō and jinmeiyō kanji and all kanji in Level 1 of JIS X 0213. With earlier additions for direct input, the six fonts each cover 3,317 kanji. The release ZIP includes the complete list in `収録漢字.txt`.
 
-All six fonts also include 93 symbols containing kanji, such as ㈻ and ㊩, in traditional forms. The five Japanese era-name ligatures stack their two kanji in vertical text. See `収録記号.txt` in the release ZIP for the full list.
+All six fonts also include 93 symbols containing kanji, such as ㈻ and ㊩, in traditional forms. The five Japanese era-name ligatures stack their two kanji in vertical text. Version 0.950 also includes 16 kanbun reading marks and horizontal and vertical forms of ㍿. See `収録記号.txt` in the release ZIP for the full list.
 
 ## Glyph selection
 
@@ -44,11 +44,11 @@ The form considered standard for a kanji can vary by typeface. Seiji’s Mincho,
 
 ### Selecting forms with ideographic variation sequences
 
-餘 (“remainder”) and 余 (a first-person pronoun) are distinct kanji that share the form 余 in modern Japanese. Seiji displays 余 as 餘 by default. To display the form 余 in an app that supports ideographic variation sequences (IVS), enter `余󠄀` (余, U+4F59, followed by variation selector U+E0100). The same selector specifies the first-person form 予 in `予󠄀`. This option covers 16 kanji in Seiji 0.900, including 余, 予, 缶, and 胆.
+餘 (“remainder”) and 余 (a first-person pronoun) are distinct kanji that share the form 余 in modern Japanese. Seiji displays 余 as 餘 by default. To display the form 余 in an app that supports ideographic variation sequences (IVS), enter `余󠄀` (余, U+4F59, followed by variation selector U+E0100). The same selector specifies the first-person form 予 in `予󠄀`. This option covers 17 kanji in Seiji 0.950, including 余, 予, 缶, 胆, and 叱.
 
 ### Selecting forms automatically from context
 
-辯, 辨, and 瓣 are distinct kanji that share the form 弁 in modern Japanese. 弁論 appears as 辯論 by default. With the OpenType `calt` feature enabled, 弁別 and 花弁 appear as 辨別 and 花瓣, respectively. The contextual rules in Seiji 0.900 cover nine kanji, including 弁, 芸, 台, and 余.
+辯, 辨, and 瓣 are distinct kanji that share the form 弁 in modern Japanese. 弁論 appears as 辯論 by default. With the OpenType `calt` feature enabled, 弁別 and 花弁 appear as 辨別 and 花瓣, respectively. The contextual rules in Seiji 0.950 cover nine kanji, including 弁, 芸, 台, and 余.
 
 These rules apply to the character sequences registered in the font. A line break within a sequence can prevent a rule from applying, even when the app inserts the break automatically.
 
