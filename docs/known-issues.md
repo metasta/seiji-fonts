@@ -10,4 +10,4 @@
 
 ## Safariの縦組みで全角セミコロンが正立する
 
-0.950では全角セミコロン「；」（U+FF1B）の縦組み用字形を収録します。Safariの通常の縦組みでは、WebKitの字形選択により、この記号が正立する場合があります。 [WebKitの字形選択処理](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/graphics/FontCascadeFonts.cpp#L281-L318)
+全角セミコロン「；」（U+FF1B）の縦組み用字形を収録します。Safariの通常の縦組みでは、WebKitの字形選択により、この記号が正立する場合があります。 [WebKitの字形選択処理](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/graphics/FontCascadeFonts.cpp#L281-L318)

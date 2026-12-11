@@ -30,9 +30,11 @@ To use Seiji on a website, load the stylesheet for the WOFF2 fonts. [Web font se
 
 ## Character coverage
 
-The 0.950 preview includes all jōyō and jinmeiyō kanji and all kanji in Level 1 of JIS X 0213. With earlier additions for direct input, the six fonts each cover 3,317 kanji. The release ZIP includes the complete list in `収録漢字.txt`.
+Version 1.000 includes all jōyō and jinmeiyō kanji and all Level 1 kanji in JIS X 0213. The six fonts each cover 3,319 kanji, including the earlier direct-input additions and 〇 and 仝. The ZIP lists the characters and their code points in `収録漢字.txt`.
 
 All six fonts also include 93 symbols containing kanji, such as ㈻ and ㊩, in traditional forms. The five Japanese era-name ligatures stack their two kanji in vertical text. Version 0.950 also includes 16 kanbun reading marks and horizontal and vertical forms of ㍿. See `収録記号.txt` in the release ZIP for the full list.
+
+Seiji and Asebi Mincho share a core repertoire of 844 code points, including kana, punctuation, Greek and Cyrillic. Seiji Gothic and Seiji Maru Gothic also add extended Latin, phonetic symbols, combining marks, and other characters. [Changes in 1.000 (Japanese)](docs/changes-1.000.md)
 
 ## Glyph selection
 
