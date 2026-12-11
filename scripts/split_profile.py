@@ -180,8 +180,14 @@ def audit_split_profile(font, context_points, core_points=None):
         nested_graph = {}
         records = []
         for index, lookup in enumerate(lookups):
-            if lookup.LookupFlag & ~0x000F:
-                raise UnsupportedSplitProfile(f"{tag}/{index}: mark attachment/filtering flags require audit")
+            flags = lookup.LookupFlag & ~0x000F
+            if flags:
+                # A static mark-to-mark lookup may select a GDEF attachment
+                # class. Its two coverage sets are still checked as a unit.
+                attachment = (getattr(font['GDEF'].table, 'MarkAttachClassDef', None) if 'GDEF' in font else None)
+                if (tag != 'GPOS' or lookup.LookupType != 6 or flags & 0x00FF
+                        or attachment is None or flags >> 8 not in attachment.classDefs.values()):
+                    raise UnsupportedSplitProfile(f"{tag}/{index}: mark attachment/filtering flags require audit")
             subtables = []
             nested_graph[index] = []
             for n, sub in enumerate(lookup.SubTable):

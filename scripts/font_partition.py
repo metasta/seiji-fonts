@@ -175,6 +175,20 @@ def analyze_context_dependencies(font):
     for index in roots:
         walk(index)
     # Trace unencoded intermediate glyphs back to possible input characters.
+    # A calt context can refer to the vertical form of an encoded character.
+    vertical = {index for record in table.FeatureList.FeatureRecord
+                if record.FeatureTag in ('vert', 'vrt2', 'vkna') for index in record.Feature.LookupListIndex}
+    for index in sorted(vertical - visited):
+        if not 0 <= index < len(lookups):
+            raise ValueError(f'vertical lookup index {index} is outside LookupList')
+        lookup = lookups[index]
+        for subtable in lookup.SubTable:
+            kind = lookup.LookupType
+            if kind == 7:
+                kind, subtable = subtable.ExtensionLookupType, subtable.ExtSubTable
+            if kind == 1:
+                for before, after in subtable.mapping.items():
+                    substitution([before], [after])
     changed = True
     while changed:
         changed = False

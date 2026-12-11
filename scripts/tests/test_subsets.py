@@ -28,7 +28,7 @@ HAN = {0x8336, 0x5BA4}  # 茶、室: neither is a Latin calt dependency.
 
 
 def synthetic_font(postscript="SeijiMincho-Regular", weight=400, *, unsafe=False,
-                   version="0.900", extra_cmap=None):
+                   version="0.900", extra_cmap=None, features=None):
     order = [".notdef", "space", "a", "b", "b.alt", "uni8336", "uni5BA4", "han.liga"]
     cmap = {0x20: "space", 0x61: "a", 0x62: "b", 0x8336: "uni8336", 0x5BA4: "uni5BA4"}
     cmap.update(extra_cmap or {})
@@ -65,7 +65,7 @@ def synthetic_font(postscript="SeijiMincho-Regular", weight=400, *, unsafe=False
                                   "FamilyName": "Original synthetic subset test font",
                                   "Weight": style}, charstrings, {})
     builder.setupMaxp()
-    features = "feature calt { sub a b' by b.alt; } calt;"
+    features = features or "feature calt { sub a b' by b.alt; } calt;"
     if unsafe:
         features += " feature liga { sub uni8336 uni5BA4 by han.liga; } liga;"
     addOpenTypeFeaturesFromString(builder.font, features)
@@ -127,6 +127,27 @@ class SubsetTests(unittest.TestCase):
             self.assertEqual(supported, set(source_cmap))
             self.assertEqual(font.getBestCmap(), source_cmap)
             self.assertEqual(font.getGlyphOrder(), source_glyphs)
+
+    def test_vertical_context_and_static_mark_attachment_keep_the_split(self):
+        features = """
+        feature vert { sub a by han.liga; } vert;
+        feature calt { sub [a han.liga] b' by b.alt; } calt;
+        @Top = [ring];
+        markClass ring <anchor 0 0> @TopMark;
+        feature mkmk {
+            lookup Accents {
+                lookupflag MarkAttachmentType @Top;
+                pos mark acute <anchor 120 0> mark @TopMark;
+            } Accents;
+        } mkmk;
+        """
+        with self.font(extra_cmap={0x0301: 'acute',0x030A: 'ring'}, features=features) as font:
+            self.assertIn(0x61, subsets.context_codepoints(font))
+            result = subsets.subset_face(font, [HAN])
+            core = next(asset for asset in result['assets'] if asset['label']=='core')
+            with TTFont(io.BytesIO(core['data'])) as output:
+                self.assertIn('han.liga',output.getGlyphOrder())
+                self.assertEqual(output['GDEF'].table.MarkAttachClassDef.classDefs, {'ring':1})
 
     def test_compatibility_ideograph_and_canonical_target_share_core(self):
         # U+F900 has canonical decomposition U+8C48. They deliberately use
