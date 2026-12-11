@@ -26,9 +26,11 @@
 
 0.950では、既収録の漢字16字、計53字形の輪郭や送りを調整しました。 [青磁0.950の既収録漢字の変更](changes-0.950.md)
 
+1.000では、既収録の漢字81字、計264字形の輪郭や送りを調整しました。 [青磁1.000の既収録漢字の変更](changes-1.000.md#既収録漢字の変更)
+
 ## 書体ごとの素材
 
-素材ごとの配布元、著作権表示、SHA-256は、配布ZIPの `素材の出典.json` で確認できます。 [青磁 0.950の配布ZIP](https://github.com/metasta/seiji-fonts/releases/tag/v0.950)
+素材ごとの配布元、著作権表示、SHA-256は、配布ZIPの `素材の出典.json` で確認できます。 [青磁1.000の配布ZIP](https://github.com/metasta/seiji-fonts/releases/tag/v1.000)
 
 | 素材 | 青磁での役割 |
 | --- | --- |
@@ -37,4 +39,5 @@
 | [源石ゴシック](https://github.com/ButTaiwan/genseki-font) | 青磁ゴシックの基本設定と漢字素材 |
 | [源泉丸ゴシック](https://github.com/ButTaiwan/gensen-font) | 青磁丸ゴシックの基本設定と漢字素材 |
 | [源ノ明朝](https://github.com/adobe-fonts/source-han-serif)・[源ノ角ゴシック](https://github.com/adobe-fonts/source-han-sans) | 漢字の形の再生成と、各書体で共通に参照する原稿 |
-| [さらら明朝](https://www.akenotsuki.com/eyeben/fonts/sarara.html)・[霧ゴシック](https://www.akenotsuki.com/eyeben/fonts/kirigo.html) | ア行エ・や行えの素材 |
+| [さらら明朝](https://www.akenotsuki.com/eyeben/fonts/sarara.html) | 青磁明朝のア行エ・や行え |
+| [霧ゴシック](https://www.akenotsuki.com/eyeben/fonts/kirigo.html) | 青磁ゴシック・丸ゴシックの全角かな、長音、ア行エ・や行え、追加の欧文と記号 |
