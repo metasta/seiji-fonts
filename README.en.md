@@ -14,7 +14,7 @@ Type 国 and 静 as usual. Seiji displays 國 and 靜, as in the specimen above,
 
 ## Installation
 
-Extract the release ZIP and install the OTF files for the styles and weights you want. Select Seiji Mincho, Seiji Gothic, or Seiji Maru Gothic in your application.
+Extract the release ZIP and install the OTF files for the styles and weights you want.
 
 [Font names and setup](docs/usage.md) · [Reading in Safari](docs/safari.md) · [Using Seiji on your website](docs/webfonts.md) (guides in Japanese)
 
@@ -22,7 +22,7 @@ Extract the release ZIP and install the OTF files for the styles and weights you
 
 ### Character coverage
 
-All six fonts cover the full Jōyō and Jinmeiyō kanji lists and Level 1 of JIS X 0213. You can also enter traditional characters such as 辯, 辨, and 瓣 directly.
+All six fonts cover the full Jōyō and Jinmeiyō kanji lists and Level 1 of JIS X 0213.
 
 The fonts include kana, Latin, Greek, Cyrillic, Hangul, punctuation, box drawing characters, kanbun marks, and single-character era names from Meiji through Reiwa.
 
@@ -40,12 +40,12 @@ All three designs follow [I.Ming Seiji’s criteria](https://github.com/epistula
 
 ## Choosing between traditional forms
 
-- **Contextual alternates (calt)** let the font choose a form from the surrounding text. For example, 弁論, 弁別, and 花弁 appear as 辯論, 辨別, and 花瓣.
-- **Ideographic variation sequences (IVS)** let you specify a form yourself. For example, Seiji normally displays 余 as 餘. To show 余 as a first-person pronoun, copy `余󠄀` (U+4F59 followed by U+E0100).
+- With **contextual alternates (calt)**, the form of a kanji depends on the surrounding text. For example, 弁論, 弁別, and 花弁 appear as 辯論, 辨別, and 花瓣.
+- **Ideographic variation sequences (IVS)** let you specify a form yourself. For example, you can distinguish 余 (the first-person pronoun) from 餘 (a remainder).
 
 ## License
 
-The [SIL Open Font License 1.1](OFL.txt) covers the OTF files, the fonts embedded in the Safari stylesheets, and the WOFF2 web fonts.
+Seiji is distributed under the [SIL Open Font License 1.1](OFL.txt).
 
 ## Documentation in Japanese
 
