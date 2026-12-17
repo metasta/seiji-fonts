@@ -1,7 +1,7 @@
 """Conservative, read-only audit of OpenType dependencies before Han splitting.
 
 This is verification code, not an assumption that any font with calt is safe.
-Every multi-glyph dependency must stay in the physical core font. Unsupported
+Only Hangul tone marks may depend on the separate Hangul face. Unsupported
 structures deliberately reject splitting so the caller can retain the full face.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ class UnsupportedSplitProfile(ValueError):
     pass
 
 
-def audit_split_profile(font, context_points, core_points=None):
+def audit_split_profile(font, context_points, core_points=None, *, tone_group=()):
     cmap = font.getBestCmap()
     if not cmap:
         raise ValueError("Unicode cmap is missing")
@@ -244,7 +244,13 @@ def audit_split_profile(font, context_points, core_points=None):
         record = {"label": label, "codepoints": sorted(points), "outside_core": outside,
                   "unresolved_glyphs": unresolved}
         evidence.append(record)
-        if unresolved or outside:
+        tones = {0x302E, 0x302F}
+        if (outside and not unresolved and label.startswith("GSUB/") and label.endswith("/context")
+                and points & tones and points - tones == set(outside)
+                and all(0xAC00 <= cp <= 0xD7A3 for cp in outside)
+                and points.issubset(tone_group)):
+            record["physical_group"] = "hangul"
+        elif unresolved or outside:
             issues.append(record)
     if "GDEF" in font:
         table = font["GDEF"].table
@@ -264,8 +270,8 @@ def audit_split_profile(font, context_points, core_points=None):
                             "Cross-resource Han plus combining-mark grapheme clusters need explicit browser validation."]}
 
 
-def require_safe_split(font, context_points, core_points=None):
-    result = audit_split_profile(font, context_points, core_points)
+def require_safe_split(font, context_points, core_points=None, *, tone_group=()):
+    result = audit_split_profile(font, context_points, core_points, tone_group=tone_group)
     if not result["safe_for_declared_features"]:
         labels = sorted({item["label"] for item in result["issues"]})
         raise UnsupportedSplitProfile("multi-glyph dependencies leave the physical core: " + ", ".join(labels))

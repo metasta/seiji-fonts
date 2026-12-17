@@ -102,6 +102,22 @@ class SubsetTests(unittest.TestCase):
             subsets.unicode_range(set())
         self.assertEqual(subsets.unicode_range({0x61, 0x62, 0x8336}), "U+0061-0062,U+8336")
 
+    def test_hangul_tones_need_a_single_physical_group(self):
+        syllables = {0xAC00, 0xAC01}
+        tones = {0x302E, 0x302F}
+        data = synthetic_font(extra_cmap={0xAC00: "ga", 0xAC01: "gag", 0x302E: "tone", 0x302F: "tone2"},
+                              features="feature calt { sub a b' by b.alt; } calt; feature ccmp { sub [ga gag] tone' by b.alt; } ccmp;")
+        with TTFont(io.BytesIO(data)) as font:
+            result = subsets.subset_face(font, [HAN, syllables])
+            asset = next(a for a in result["assets"] if 0xAC00 in a["codepoints"])
+            with TTFont(io.BytesIO(asset["data"])) as subset:
+                self.assertTrue(syllables | tones <= set(subset.getBestCmap()))
+                self.assertIn("b.alt", subset.getGlyphOrder())
+            with self.assertRaises(UnsupportedSplitProfile):
+                subsets.subset_face(font, [HAN, syllables], duplicate_combining_marks=False)
+            with self.assertRaises(UnsupportedSplitProfile):
+                subsets.subset_face(font, [HAN, {0xAC00}, {0xAC01}])
+
     def test_partition_gaps_and_overlaps_are_rejected(self):
         with self.font() as font:
             for partitions in ([], [{0x8336}], [HAN, HAN]):

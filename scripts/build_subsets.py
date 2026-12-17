@@ -186,7 +186,6 @@ def subset_face(font, han_partitions, *, family_names=None, weight=None,
         raise ValueError("Unicode cmap is missing")
     analysis = analyze_context_dependencies(font)
     core = core_codepoints(font)
-    require_safe_split(font, set(analysis["codepoints"]), core_points=core)
     prefix = filename_prefix or font["name"].getDebugName(6)
     if not prefix or PREFIX.fullmatch(prefix) is None:
         raise ValueError("unsafe subset filename prefix")
@@ -222,6 +221,13 @@ def subset_face(font, han_partitions, *, family_names=None, weight=None,
     if assigned != required_han:
         missing = sorted(required_han - assigned)
         raise ValueError(f"Han partitions leave {len(missing)} characters unassigned: {missing[:12]}")
+    # U+302E/F are duplicated marks. The Hangul syllables that trigger
+    # the contextual substitution must share one physical file with them.
+    hangul = {cp for cp in cmap if script(chr(cp)) == "Hang"} - core
+    tone_group = next((points for _, points in groups[1:]
+                       if hangul and hangul | {0x302E, 0x302F} <= points), set())
+    require_safe_split(font, set(analysis["codepoints"]), core_points=core,
+                       tone_group=tone_group)
     if duplicate_combining_marks:
         groups = groups[1:] + groups[:1]
     assets, rules = [], []
