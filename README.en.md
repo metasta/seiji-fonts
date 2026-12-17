@@ -10,64 +10,47 @@ Seiji is a family of Japanese typefaces for setting text in traditional kanji fo
 
 [Nakaya Ukichirō, Hachigatsu mikka no yume](https://www.aozora.gr.jp/cards/001569/files/59201_68743.html)
 
+Type 国 and 静 as usual. Seiji displays 國 and 靜, as in the specimen above, while preserving the text you entered.
+
 ## Installation
 
-Extract the release ZIP and install the OTF files for the typeface and weight you want. Install both OTF files if you use both Regular and Bold. The following table lists the family and PostScript names.
+Extract the release ZIP and install the OTF files for the styles and weights you want. Select Seiji Mincho, Seiji Gothic, or Seiji Maru Gothic in your application.
 
-| English family name | Japanese family name | PostScript name |
+[Font names and setup](docs/usage.md) · [Reading in Safari](docs/safari.md) · [Using Seiji on your website](docs/webfonts.md) (guides in Japanese)
+
+## Features
+
+### Character coverage
+
+All six fonts cover the full Jōyō and Jinmeiyō kanji lists and Level 1 of JIS X 0213. You can also enter traditional characters such as 辯, 辨, and 瓣 directly.
+
+The fonts include kana, Latin, Greek, Cyrillic, Hangul, punctuation, box drawing characters, kanbun marks, and single-character era names from Meiji through Reiwa.
+
+[Character coverage](docs/coverage.md) · [Kanji list](docs/kanji.txt) · [Other characters](docs/non-kanji.txt)
+
+### Design and sources
+
+All three designs follow [I.Ming Seiji’s criteria](https://github.com/epistularum/kanji-restoration#正字-criteria) for selecting kanji forms. A Mincho paragraph and a Gothic heading can use the same traditional forms while retaining the stroke shapes of each style.
+
+| Design | Main kanji source | Main fullwidth kana source |
 | --- | --- | --- |
-| Seiji Mincho | 青磁明朝 | `SeijiMincho-Regular`<br>`SeijiMincho-Bold` |
-| Seiji Gothic | 青磁ゴシック | `SeijiGothic-Regular`<br>`SeijiGothic-Bold` |
-| Seiji Maru Gothic | 青磁丸ゴシック | `SeijiMaruGothic-Regular`<br>`SeijiMaruGothic-Bold` |
+| Seiji Mincho | 源流明朝 | しっぽり明朝 |
+| Seiji Gothic | 源石ゴシック | 霧ゴシック |
+| Seiji Maru Gothic | 源泉丸ゴシック | 霧ゴシック with rounded corners |
 
-Set Seiji as your browser’s default font to use it wherever a site relies on that default. In browsers without a default font picker, such as Safari on macOS, a user style sheet may let you apply the font.
+## Choosing between traditional forms
 
-The Seiji release ZIP includes CSS for Japanese page content. The guide explains how to apply it and which parts of a page it affects. [Safari setup and scope (Japanese)](docs/safari.md)
+- **Contextual alternates (calt)** let the font choose a form from the surrounding text. For example, 弁論, 弁別, and 花弁 appear as 辯論, 辨別, and 花瓣.
+- **Ideographic variation sequences (IVS)** let you specify a form yourself. For example, Seiji normally displays 余 as 餘. To show 余 as a first-person pronoun, copy `余󠄀` (U+4F59 followed by U+E0100).
 
-[Chrome settings](https://support.google.com/chrome/answer/96810?hl=en) · [Firefox settings](https://support.mozilla.org/en-US/kb/change-fonts-and-colors-websites-use) · [Safari settings](https://support.apple.com/en-ie/guide/safari/ibrw1075/mac) · [WebKit’s tracking prevention](https://webkit.org/tracking-prevention/)
+## License
 
-To use Seiji on a website, load the stylesheet for the WOFF2 fonts. [Web font setup (Japanese)](docs/webfonts.md)
+The [SIL Open Font License 1.1](OFL.txt) covers the OTF files, the fonts embedded in the Safari stylesheets, and the WOFF2 web fonts.
 
-## Character coverage
+## Documentation in Japanese
 
-Version 1.001 includes all jōyō and jinmeiyō kanji and all Level 1 kanji in JIS X 0213. The six fonts each cover 3,319 kanji, including the earlier direct-input additions and 〇 and 仝. The ZIP lists the characters and their code points in `収録漢字.txt`.
+- [Kanji selection and adjustments](docs/glyph-selection.md) · [Design sources](docs/sources.md)
+- [Contextual alternates](docs/contextual-forms.md) · [Context dictionary](docs/context-dictionary.md) · [IVS examples and copyable sequences](docs/ivs.md)
+- [Known issues](docs/known-issues.md) · [Release history](docs/changes.md)
 
-All six fonts cover the same 5,274 non-kanji code points, excluding controls and private-use characters. The ZIP lists them in `収録非漢字.txt`. The 844 characters shared with Asebi Mincho include two kanji, 〇 and 仝. [Changes in 1.001 (Japanese)](docs/changes-1.001.md)
-
-The file `収録記号.txt` lists 110 of these non-kanji characters. They include 93 symbols with traditional kanji forms, such as ㈻ and ㊩, as well as 16 kanbun reading marks and ㍿. The five era-name ligatures stack their two kanji in vertical text. The fonts also include horizontal and vertical forms of ㍿.
-
-## Glyph selection
-
-The form considered standard for a kanji can vary by typeface. Seiji’s Mincho, Gothic, and Maru Gothic designs are intended for use together in the same document, so all three follow I.Ming Seiji’s glyph selection criteria. [I.Ming Seiji selection criteria](https://github.com/epistularum/kanji-restoration#正字-criteria)
-
-[Kanji selection and adjustments (Japanese)](docs/glyph-selection.md)
-
-## Distinguishing kanji that share a modern form
-
-### Selecting forms with ideographic variation sequences
-
-餘 (“remainder”) and 余 (a first-person pronoun) are distinct kanji that share the form 余 in modern Japanese. Seiji displays 余 as 餘 by default. To display the form 余 in an app that supports ideographic variation sequences (IVS), enter `余󠄀` (余, U+4F59, followed by variation selector U+E0100). The same selector specifies the first-person form 予 in `予󠄀`. This option covers 17 kanji in Seiji 1.001, including 余, 予, 缶, 胆, and 叱.
-
-### Selecting forms automatically from context
-
-辯, 辨, and 瓣 are distinct kanji that share the form 弁 in modern Japanese. 弁論 appears as 辯論 by default. With the OpenType `calt` feature enabled, 弁別 and 花弁 appear as 辨別 and 花瓣, respectively. The contextual rules in Seiji 1.001 cover nine kanji, including 弁, 芸, 台, and 余.
-
-These rules apply to the character sequences registered in the font. A line break within a sequence can prevent a rule from applying, even when the app inserts the break automatically.
-
-To get the intended forms regardless of line breaks, enter a supported kanji directly or specify the form with a supported IVS. Since Seiji 0.400, you can enter 23 additional characters directly, including 辯, 辨, and 瓣. Examples include 辯論, 辨別, and 花瓣. [Direct input, contextual rules, and variation sequences (Japanese)](docs/contextual-forms.md)
-
-## Technical documentation
-
-These documents are in Japanese.
-
-- [Kanji, kana, and symbol coverage](docs/coverage.md)
-- [Kanji selection and Seiji’s glyph design](docs/glyph-selection.md)
-- [Contextual forms and ideographic variation sequences](docs/contextual-forms.md)
-- [Safari setup and style sheet scope](docs/safari.md)
-- [Known display limitations](docs/known-issues.md)
-
-## License and sources
-
-Seiji is distributed under the SIL Open Font License 1.1, including the fonts embedded in the Safari CSS and the WOFF2 web fonts. See `OFL.txt` for copyright notices and the license text. The release ZIP lists source URLs and SHA-256 hashes in `素材の出典.json`. [OFL.txt](OFL.txt)
-
-Questions and bug reports are welcome on GitHub. [Issues](https://github.com/metasta/seiji-fonts/issues)
+Questions and bug reports are welcome on [GitHub Issues](https://github.com/metasta/seiji-fonts/issues).
