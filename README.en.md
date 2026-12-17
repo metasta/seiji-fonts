@@ -30,11 +30,11 @@ To use Seiji on a website, load the stylesheet for the WOFF2 fonts. [Web font se
 
 ## Character coverage
 
-Version 1.000 includes all jōyō and jinmeiyō kanji and all Level 1 kanji in JIS X 0213. The six fonts each cover 3,319 kanji, including the earlier direct-input additions and 〇 and 仝. The ZIP lists the characters and their code points in `収録漢字.txt`.
+Version 1.001 includes all jōyō and jinmeiyō kanji and all Level 1 kanji in JIS X 0213. The six fonts each cover 3,319 kanji, including the earlier direct-input additions and 〇 and 仝. The ZIP lists the characters and their code points in `収録漢字.txt`.
 
-All six fonts also include 93 symbols containing kanji, such as ㈻ and ㊩, in traditional forms. The five Japanese era-name ligatures stack their two kanji in vertical text. The fonts also include 16 kanbun reading marks and horizontal and vertical forms of ㍿. See `収録記号.txt` in the release ZIP for the full list.
+All six fonts cover the same 5,274 non-kanji code points, excluding controls and private-use characters. The ZIP lists them in `収録非漢字.txt`. The 844 characters shared with Asebi Mincho include two kanji, 〇 and 仝. [Changes in 1.001 (Japanese)](docs/changes-1.001.md)
 
-Seiji and Asebi Mincho share a core repertoire of 844 code points, including kana, punctuation, Greek and Cyrillic. Seiji Gothic and Seiji Maru Gothic also add extended Latin, phonetic symbols, combining marks, and other characters. [Changes in 1.000 (Japanese)](docs/changes-1.000.md)
+The file `収録記号.txt` lists 110 of these non-kanji characters. They include 93 symbols with traditional kanji forms, such as ㈻ and ㊩, as well as 16 kanbun reading marks and ㍿. The five era-name ligatures stack their two kanji in vertical text. The fonts also include horizontal and vertical forms of ㍿.
 
 ## Glyph selection
 
@@ -46,11 +46,11 @@ The form considered standard for a kanji can vary by typeface. Seiji’s Mincho,
 
 ### Selecting forms with ideographic variation sequences
 
-餘 (“remainder”) and 余 (a first-person pronoun) are distinct kanji that share the form 余 in modern Japanese. Seiji displays 余 as 餘 by default. To display the form 余 in an app that supports ideographic variation sequences (IVS), enter `余󠄀` (余, U+4F59, followed by variation selector U+E0100). The same selector specifies the first-person form 予 in `予󠄀`. This option covers 17 kanji in Seiji 1.000, including 余, 予, 缶, 胆, and 叱.
+餘 (“remainder”) and 余 (a first-person pronoun) are distinct kanji that share the form 余 in modern Japanese. Seiji displays 余 as 餘 by default. To display the form 余 in an app that supports ideographic variation sequences (IVS), enter `余󠄀` (余, U+4F59, followed by variation selector U+E0100). The same selector specifies the first-person form 予 in `予󠄀`. This option covers 17 kanji in Seiji 1.001, including 余, 予, 缶, 胆, and 叱.
 
 ### Selecting forms automatically from context
 
-辯, 辨, and 瓣 are distinct kanji that share the form 弁 in modern Japanese. 弁論 appears as 辯論 by default. With the OpenType `calt` feature enabled, 弁別 and 花弁 appear as 辨別 and 花瓣, respectively. The contextual rules in Seiji 1.000 cover nine kanji, including 弁, 芸, 台, and 余.
+辯, 辨, and 瓣 are distinct kanji that share the form 弁 in modern Japanese. 弁論 appears as 辯論 by default. With the OpenType `calt` feature enabled, 弁別 and 花弁 appear as 辨別 and 花瓣, respectively. The contextual rules in Seiji 1.001 cover nine kanji, including 弁, 芸, 台, and 余.
 
 These rules apply to the character sequences registered in the font. A line break within a sequence can prevent a rule from applying, even when the app inserts the break automatically.
 

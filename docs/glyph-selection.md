@@ -30,14 +30,14 @@
 
 ## 書体ごとの素材
 
-素材ごとの配布元、著作権表示、SHA-256は、配布ZIPの `素材の出典.json` で確認できます。 [青磁1.000の配布ZIP](https://github.com/metasta/seiji-fonts/releases/tag/v1.000)
+素材ごとの配布元、著作権表示、SHA-256は、配布ZIPの `素材の出典.json` で確認できます。 [青磁1.001の配布ZIP](https://github.com/metasta/seiji-fonts/releases/tag/v1.001)
 
 | 素材 | 青磁での役割 |
 | --- | --- |
-| [しっぽり明朝](https://github.com/fontdasu/ShipporiMincho) | 青磁明朝のかな・約物・欧文と組版の基本設定 |
-| [源流明朝](https://github.com/ButTaiwan/genryu-font) | 青磁明朝の漢字素材 |
+| [しっぽり明朝](https://github.com/fontdasu/ShipporiMincho) | 青磁明朝の全角かな・和文約物と組版の基本設定、組み文字「🈀」の原字 |
+| [源流明朝](https://github.com/ButTaiwan/genryu-font) | 青磁明朝の漢字、部首・筆画、ハングル、漢字を含む記号など。半角カタカナ・かな合字の作字原稿 |
 | [源石ゴシック](https://github.com/ButTaiwan/genseki-font) | 青磁ゴシックの基本設定と漢字素材 |
 | [源泉丸ゴシック](https://github.com/ButTaiwan/gensen-font) | 青磁丸ゴシックの基本設定と漢字素材 |
-| [源ノ明朝](https://github.com/adobe-fonts/source-han-serif)・[源ノ角ゴシック](https://github.com/adobe-fonts/source-han-sans) | 漢字の形の再生成と、各書体で共通に参照する原稿 |
-| [さらら明朝](https://www.akenotsuki.com/eyeben/fonts/sarara.html) | 青磁明朝のア行エ・や行え |
+| [源ノ明朝](https://github.com/adobe-fonts/source-han-serif)・[源ノ角ゴシック](https://github.com/adobe-fonts/source-han-sans) | 漢字の形の再生成と、各書体で共通に参照する原稿。青磁ゴシックでは和文括弧・半角カタカナ・囲みかななどに源ノ角ゴシックの字形を採用 |
+| [さらら明朝](https://www.akenotsuki.com/eyeben/fonts/sarara.html) | 青磁明朝の欧文・数字、ギリシャ文字・キリル文字、かなや英数字を含む囲み文字・組み文字の主な素材。ア行エとや行え |
 | [霧ゴシック](https://www.akenotsuki.com/eyeben/fonts/kirigo.html) | 青磁ゴシック・丸ゴシックの全角かな、長音、ア行エ・や行え、追加の欧文と記号 |
