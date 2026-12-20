@@ -17,7 +17,7 @@
 | `U+4E88` | <img src="ivs/4e88.svg" width="56" alt="豫"> | <img src="ivs/4e88-ivs.svg" width="56" alt="予"> | `予󠄀` | `U+E0100` | 一人称の「われ」。また、「予奪」の予は授ける意。 |
 | `U+4F59` | <img src="ivs/4f59.svg" width="56" alt="餘"> | <img src="ivs/4f59-ivs.svg" width="56" alt="余"> | `余󠄀` | `U+E0100` | 一人称の「われ」。 |
 | `U+706F` | <img src="ivs/706f.svg" width="56" alt="燈"> | <img src="ivs/706f-ivs.svg" width="56" alt="灯"> | `灯󠄀` | `U+E0100` | 火勢の強い火。 |
-| `U+53F1` | <img src="ivs/53f1.svg" width="56" alt="𠮟"> | <img src="ivs/53f1-ivs.svg" width="56" alt="叱"> | `叱󠄀` | `U+E0100` | 口を開くさま（カ）。「しかる」の右側を「匕」とする場合にも。 |
+| `U+53F1` | <img src="ivs/53f1.svg" width="56" alt="𠮟"> | <img src="ivs/53f1-ivs.svg" width="56" alt="叱"> | `叱󠄀` | `U+E0100` | 口を開くさま（カ）。 |
 | `U+82B8` | <img src="ivs/82b8.svg" width="56" alt="藝"> | <img src="ivs/82b8-ivs.svg" width="56" alt="四画の草冠の芸"> | `芸󠄂` | **`U+E0102`** | 「芸香」の芸（ウン）は香草の名。草を刈る意もある。 |
 | `U+6B20` | <img src="ivs/6b20.svg" width="56" alt="缺"> | <img src="ivs/6b20-ivs.svg" width="56" alt="欠"> | `欠󠄀` | `U+E0100` | あくび。例「欠伸」「欠申」。 |
 | `U+4F53` | <img src="ivs/4f53.svg" width="56" alt="體"> | <img src="ivs/4f53-ivs.svg" width="56" alt="体"> | `体󠄀` | `U+E0100` | 粗末なこと、劣ること（ホン）。 |
@@ -45,4 +45,4 @@ IVSに対応したアプリで青磁を指定し、表の「コピー用」欄�
 語義は[馬酔木明朝の調査記録](https://github.com/metasta/asebi-mincho/blob/6c050f6ace1f723542e63660e4d366601543307d/docs/ivs.md#語義の出典)に基づきます。「芸」「叱」を除く15字は『新字源 改訂版』を参照した[「二つ以上の旧字をもつ漢字」](https://metasta.github.io/asebi/annex/note.html)によります。
 
 - **芸**　[『漢字ペディア』の「芸」](https://www.kanjipedia.jp/kanji/0000365500)
-- **叱**　[『異體字字典』の「叱」](https://dict.variants.moe.edu.tw/dictView.jsp?ID=80365)・[文化審議会国語分科会の資料](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo_59/pdf/shiryo_2.pdf#page=54)
+- **叱**　[『異體字字典』の「叱」](https://dict.variants.moe.edu.tw/dictView.jsp?ID=80365)・[文化審議会国語分科会の資料](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo/kokugo_59/pdf/shiryo_2.pdf#page=54)
