@@ -30,7 +30,7 @@ Safari用CSSにはフォントを埋め込んであるため、OTFだけを更�
 
 青磁には全角セミコロン「；」（`U+FF1B`）の縦組み用字形があります。Safariでは、同じフォントでも前後の文字によって正立したり横倒しになったりします。フォントの指定だけで向きを一定にすることはできません。
 
-[WebKitの字形選択処理](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/graphics/FontCascadeFonts.cpp#L281-L318)
+[WebKitの字形選択処理](https://github.com/WebKit/WebKit/blob/3f29d018396391c3903ecd333a54b5623c42b641/Source/WebCore/rendering/text/FontCascadeFonts.cpp#L327-L365)
 
 ## 表示の問題を報告するには
 
