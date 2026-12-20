@@ -1,0 +1,42 @@
+name: 字形・正字の選定
+description: 個々の文字の形、正字の根拠、語による書き分けなど
+body:
+  - type: markdown
+    attributes:
+      value: 投稿内容は公開されます。文章や画像に個人情報が含まれないか、ご確認ください。
+  - type: input
+    id: character
+    attributes:
+      label: 対象の文字や語
+      description: 文字を入力できない場合は、文字コードや字の構成でも結構です。
+      placeholder: 余（U+4F59）
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: ご質問・ご提案
+      description: 気になる箇所や、その字が出てくる場面をお知らせください。字形を示す画像も添付できます。
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考資料や用例
+      description: 書名・ページ・URLなど、参考になるものがあればご記入ください。
+  - type: dropdown
+    id: font
+    attributes:
+      label: 書体とウェイト
+      multiple: true
+      options:
+        - 青磁明朝 Regular
+        - 青磁明朝 Bold
+        - 青磁ゴシック Regular
+        - 青磁ゴシック Bold
+        - 青磁丸ゴシック Regular
+        - 青磁丸ゴシック Bold
+  - type: input
+    id: version
+    attributes:
+      label: 青磁のバージョン

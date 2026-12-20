@@ -1,0 +1,13 @@
+name: その他のご質問・ご提案
+description: 青磁の使い方、収録範囲、配布資料など
+body:
+  - type: markdown
+    attributes:
+      value: 投稿内容は公開されます。文章や画像に個人情報が含まれないか、ご確認ください。
+  - type: textarea
+    id: feedback
+    attributes:
+      label: ご質問・ご提案
+      description: 画像や参考ページのリンクも添付できます。
+    validations:
+      required: true

@@ -1,0 +1,50 @@
+name: 表示の不具合
+description: 文字の欠け、字形の切替、縦組みでの向きなど
+body:
+  - type: markdown
+    attributes:
+      value: 投稿内容は公開されます。文章や画像に個人情報が含まれないか、ご確認ください。
+  - type: textarea
+    id: text
+    attributes:
+      label: 入力した文字列
+      description: 前後の文字も含めて、実際に入力した文章の一部を貼り付けてください。
+      placeholder: 花弁
+  - type: textarea
+    id: result
+    attributes:
+      label: 実際の表示と期待した表示
+      description: 問題が起きる条件も、分かる範囲でお知らせください。画像も添付できます。
+      placeholder: 「花弁」を「花瓣」と表示したいのですが、行の途中でも「花辯」と表示されます。
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 組み方向
+      options:
+        - 横組み
+        - 縦組み
+        - 横組みと縦組みの両方
+  - type: dropdown
+    id: font
+    attributes:
+      label: 書体とウェイト
+      multiple: true
+      options:
+        - 青磁明朝 Regular
+        - 青磁明朝 Bold
+        - 青磁ゴシック Regular
+        - 青磁ゴシック Bold
+        - 青磁丸ゴシック Regular
+        - 青磁丸ゴシック Bold
+  - type: input
+    id: version
+    attributes:
+      label: 青磁のバージョン
+  - type: input
+    id: environment
+    attributes:
+      label: OSとアプリ
+      description: バージョンも分かればご記入ください。
+      placeholder: macOS、Safari
