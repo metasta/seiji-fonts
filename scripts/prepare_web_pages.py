@@ -1,10 +1,16 @@
 """Assemble a Pages snapshot, retaining published full fonts and split profiles."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 import json
+import random
 import re
+import sys
 import tempfile
+import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -14,6 +20,8 @@ from subset_policy import PROFILE, japanese_partitions
 
 
 KEEP_RELEASES = 3
+RETRY_DELAYS = (2, 4, 8, 16)
+RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 MODES = ("split", "full")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 DOCUMENTS = {"fonts.css", "manifest.json", "OFL.txt"}
@@ -29,10 +37,40 @@ SPLIT_DOCUMENTS = {f"{PROFILE}.css", f"{PROFILE}.json", "slices-LICENSE.txt", "s
 DATA_DIR = Path(__file__).parent / "data" / "japanese-slices"
 
 
+def retry_after(headers):
+    value = (headers or {}).get("Retry-After", "").strip()
+    if not value:
+        return 0
+    if value.isascii() and value.isdigit():
+        return int(value)
+    try:
+        return max(0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
 def fetch(base_url, relative, snapshot=None):
     query = "?" + urlencode({"snapshot": snapshot}) if snapshot else ""
-    with urlopen(f"{base_url.rstrip('/')}/{relative}{query}", timeout=60) as response:
-        return response.read()
+    url = f"{base_url.rstrip('/')}/{relative}{query}"
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urlopen(url, timeout=60) as response:
+                return response.read()
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            wait = 0
+            if isinstance(exc, HTTPError):
+                exc.close()
+                wait = retry_after(exc.headers)
+                if exc.code not in RETRY_STATUS or wait > 120:
+                    exc.add_note(f"Failed to fetch {relative}")
+                    raise
+            if attempt == len(RETRY_DELAYS):
+                exc.add_note(f"Failed to fetch {relative} after {attempt + 1} attempts")
+                raise
+            delay = max(wait, RETRY_DELAYS[attempt]) + random.random()
+            print(f"{relative}: {exc}. Retry {attempt + 1}/{len(RETRY_DELAYS)} in {delay:.1f}s",
+                  file=sys.stderr, flush=True)
+            time.sleep(delay)
 
 
 def validate_receipt(version, receipt):
@@ -75,9 +113,14 @@ def restore_version(base_url, releases_dir, version, receipt):
             raise ValueError(f"published file hash does not match: {version}/{filename}")
         (directory / filename).write_bytes(data)
 
-    # Split profiles contain many small files. Keep concurrency bounded.
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(restore, receipt["files"].items()))
+    # Stop queued downloads if one of the required files cannot be restored.
+    pool = ThreadPoolExecutor(max_workers=4)
+    try:
+        downloads = [pool.submit(restore, item) for item in receipt["files"].items()]
+        for download in as_completed(downloads):
+            download.result()
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def add_subsets(archive, version, directory):

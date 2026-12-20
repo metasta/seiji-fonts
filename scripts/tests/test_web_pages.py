@@ -1,4 +1,6 @@
 """Delivery migrations must not invalidate cached, versioned CSS or fonts."""
+from http.client import IncompleteRead
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -56,6 +58,52 @@ def receipt(files, archive=b'release'):
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_restore_retries_only_failed_file_and_keeps_hash_check(self):
+        files = full_bundle()
+        calls = []
+        def open_file(url, timeout):
+            name = url.rsplit('/', 1)[1]
+            calls.append(name)
+            if name == 'fonts.css' and calls.count(name) == 1:
+                raise HTTPError(url, 503, 'unavailable', {'Retry-After': '10'}, None)
+            return BytesIO(files[name])
+
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.object(pages, 'urlopen', side_effect=open_file), \
+                patch.object(pages.time, 'sleep') as sleep:
+            pages.restore_version('https://example.test', Path(temporary), 'v1.001', receipt(files))
+            self.assertCountEqual(calls, [*files, 'fonts.css'])
+            sleep.assert_called_once()
+            self.assertGreaterEqual(sleep.call_args.args[0], 10)
+            self.assertEqual((Path(temporary) / 'v1.001/fonts.css').read_bytes(), files['fonts.css'])
+
+    def test_retry_preserves_snapshot_and_discards_partial_data(self):
+        responses = [TimeoutError(), IncompleteRead(b'partial'), BytesIO(b'complete')]
+        with patch.object(pages, 'urlopen', side_effect=responses) as request, \
+                patch.object(pages.time, 'sleep') as sleep:
+            self.assertEqual(pages.fetch('https://example.test/', 'latest.json', 'run-1'), b'complete')
+            self.assertEqual(sleep.call_count, 2)
+            self.assertEqual(request.call_count, 3)
+            for call in request.call_args_list:
+                self.assertEqual(call.args, ('https://example.test/latest.json?snapshot=run-1',))
+
+    def test_failure_still_blocks_publication(self):
+        for status, retries in [(404, 0), (503, len(pages.RETRY_DELAYS))]:
+            errors = [HTTPError('https://example.test', status, 'error', None, None)
+                      for _ in range(retries + 1)]
+            with self.subTest(status=status), patch.object(pages, 'urlopen', side_effect=errors), \
+                    patch.object(pages.time, 'sleep') as sleep:
+                with self.assertRaises(HTTPError) as caught:
+                    pages.previous_releases('https://example.test', 'run-1')
+                self.assertEqual(caught.exception.code, status)
+                self.assertIn('latest.json', caught.exception.__notes__[0])
+                self.assertEqual(sleep.call_count, retries)
+
+    def test_retry_after_http_date(self):
+        with patch.object(pages.time, 'time', return_value=10):
+            self.assertEqual(pages.retry_after({'Retry-After': 'Thu, 01 Jan 1970 00:00:30 GMT'}), 20)
+            self.assertEqual(pages.retry_after({'Retry-After': 'invalid'}), 0)
+
     def test_existing_site_404_is_not_an_initial_build(self):
         self.assertEqual(pages.previous_releases(None, None), {})
         error = HTTPError('https://example.test', 404, 'missing', None, None)
