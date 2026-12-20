@@ -179,6 +179,15 @@ def prepare(archive, version, output, base_url, snapshot, mode="split"):
     split_links = (f'<li><a href="releases/{version}/{PROFILE}.css">版を固定する分割CSS</a></li>\n'
                    f'<li><a href="releases/{version}/slices-LICENSE.txt">文字の分割データのライセンス</a></li>\n'
                    if has_split else "")
+    (output / "index.html").write_text("""<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青磁のWebフォント</title>
+<meta http-equiv="refresh" content="0; url=./web/">
+<p><a href="./web/">青磁のWebフォント配信ページへ</a></p>
+</html>
+""", encoding="utf-8")
     (web / "index.html").write_text(f"""<!doctype html>
 <html lang="ja">
 <meta charset="utf-8">

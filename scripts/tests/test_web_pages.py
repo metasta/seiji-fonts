@@ -180,6 +180,9 @@ class DeliveryTests(unittest.TestCase):
                         pages.prepare(archive, versions[0], out, 'https://example.test', str(number))
                     else:
                         pages.prepare(archive, versions[0], out, 'https://example.test', str(number), mode=mode)
+                    landing = (out / 'index.html').read_text(encoding='utf-8')
+                    self.assertIn('content="0; url=./web/"', landing)
+                    self.assertIn('href="./web/"', landing)
                     web = out / 'web'
                     current = {path.relative_to(web).as_posix(): path.read_bytes()
                                for path in web.rglob('*') if path.is_file()}
