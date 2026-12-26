@@ -2,9 +2,9 @@
 
 [English](README.en.md)
 
-青磁（せいじ）は、日本語を正字で組むためのフォントです。青磁明朝・青磁ゴシック・青磁丸ゴシックの3書体に、それぞれRegularとBoldがあります。
+青磁（せいじ）は、日本語を正字（旧字）で表示するためのフォントです。青磁明朝・青磁ゴシック・青磁丸ゴシックの3書体に、それぞれRegularとBoldがあります。
 
-[書体を見る・試し書き](https://metasta.github.io/back-in-type-continued/seiji/) · [フォントをダウンロード](https://github.com/metasta/seiji-fonts/releases)
+[書体を見る](https://metasta.github.io/back-in-type-continued/seiji/) · [ダウンロード](https://github.com/metasta/seiji-fonts/releases)
 
 ![「北国の夏の夜明けは静かである。」を明朝・ゴシック・丸ゴシックのRegularとBoldで組んだ見本](seiji-specimen.png)
 
@@ -32,7 +32,7 @@
 
 ### 字形の由来
 
-本文を明朝、見出しをゴシックで組んでも、正字の基準は共通です。3書体とも[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)に沿って漢字の形を決めました。
+3書体とも[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)に沿って漢字の形を定めました。
 
 | 書体 | 漢字の主な素材 | 全角かなの主な素材 |
 | --- | --- | --- |
@@ -45,9 +45,9 @@
 ## 正字の組版を助ける二つの機能
 
 - **[文脈による字形選択（calt）](docs/contextual-forms.md)**<br>
-  前後の文字に応じて、字形が自動的に決まります。「弁論」「弁別」「花弁」と入力すると、それぞれ「辯論」「辨別」「花瓣」と表示されます。
+  前後の文字に応じて、字の表示が変化します。「弁論」「弁別」「花弁」は「辯論」「辨別」「花瓣」と表示されます。
 - **[異体字シーケンスによる字形指定（IVS）](docs/ivs.md)**<br>
-  書き手が字形を指定できます。「余」を「あまり」の意味では「餘」、一人称では「余」と書き分けられます。
+  異体字セレクタを使用し、語を区別して入力できます。「余」は通常「餘」と表示されますが、異体字セレクタをつけると「余」と表示されます。
 
 ## 使用許諾
 
