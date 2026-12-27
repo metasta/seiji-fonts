@@ -6,9 +6,9 @@
 
 コピーした文字列には「余」（`U+4F59`）と、字形を指定するための文字（異体字セレクタ `U+E0100`）が含まれます。漢字と直後のセレクタの組を**異体字シーケンス**（IVS）と呼びます。セレクタ自体は画面に表示されません。
 
-## 字形を指定できる17字
+## 字形を指定できる18字
 
-「符号位置」は漢字の文字番号です。「通常」は漢字だけを入力したとき、「指定後」は「コピー用」の文字列を入力したときの表示です。見本は青磁明朝 Regular、対応する組は6本のフォントで共通です。セレクタは「芸」の四画の草冠を指定するときだけ `U+E0102`、ほかの16字は `U+E0100` です。
+「符号位置」は漢字の文字番号です。「通常」は漢字だけを入力したとき、「指定後」は「コピー用」の文字列を入力したときの表示です。見本は青磁明朝 Regular、対応する組は6本のフォントで共通です。セレクタは「芸」の四画の草冠を指定するときだけ `U+E0102`、ほかの17字は `U+E0100` です。
 
 | 符号位置 | 通常 | 指定後 | コピー用 | セレクタ | 指定後の字形の用例・意味 |
 | :---: | :---: | :---: | :---: | :---: | --- |
@@ -29,6 +29,9 @@
 | `U+866B` | <img src="ivs/866b.svg" width="56" alt="蟲"> | <img src="ivs/866b-ivs.svg" width="56" alt="虫"> | `虫󠄀` | `U+E0100` | マムシ（キ）。 |
 | `U+8695` | <img src="ivs/8695.svg" width="56" alt="蠶"> | <img src="ivs/8695-ivs.svg" width="56" alt="蚕"> | `蚕󠄀` | `U+E0100` | ミミズ（テン）。 |
 | `U+8A3C` | <img src="ivs/8a3c.svg" width="56" alt="證"> | <img src="ivs/8a3c-ivs.svg" width="56" alt="証"> | `証󠄀` | `U+E0100` | いさめること。 |
+| `U+4E98` | <img src="ivs/4e98.svg" width="56" alt="亙"> | <img src="ivs/4e98-ivs.svg" width="56" alt="亘"> | `亘󠄀` | `U+E0100` | 「亘」（セン）は、めぐる意。 |
+
+「亘」「亙」の通常表示はどちらも「亙」です。中央に「日」を置く字形を指定するには、`亘󠄀` をコピーしてください。
 
 ## 文脈による字形選択との関係
 
@@ -42,7 +45,8 @@ IVSに対応したアプリで青磁を指定し、表の「コピー用」欄�
 
 ## 語義の出典
 
-語義は[馬酔木明朝の調査記録](https://github.com/metasta/asebi-mincho/blob/6c050f6ace1f723542e63660e4d366601543307d/docs/ivs.md#語義の出典)に基づきます。「芸」「叱」を除く15字は『新字源 改訂版』を参照した[「二つ以上の旧字をもつ漢字」](https://metasta.github.io/asebi/annex/note.html)によります。
+語義は[馬酔木明朝の調査記録](https://github.com/metasta/asebi-mincho/blob/b6918463278b2691aa1d820c1e329c5e79c577c0/docs/ivs.md#語義の出典)に基づきます。「芸」「叱」「亘」を除く15字は『新字源 改訂版』を参照した[「二つ以上の旧字をもつ漢字」](https://metasta.github.io/asebi/annex/note.html)によります。
 
 - **芸**　[『漢字ペディア』の「芸」](https://www.kanjipedia.jp/kanji/0000365500)
 - **叱**　[『異體字字典』の「叱」](https://dict.variants.moe.edu.tw/dictView.jsp?ID=80365)・[文化審議会国語分科会の資料](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/kokugo/kokugo_59/pdf/shiryo_2.pdf#page=54)
+- **亘**　[馬酔木明朝の「𠄢」の調査記録](https://github.com/metasta/asebi-mincho/blob/b6918463278b2691aa1d820c1e329c5e79c577c0/docs/glyph-records/28.md#u20122)
