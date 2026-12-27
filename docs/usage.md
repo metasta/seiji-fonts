@@ -14,6 +14,8 @@
 
 「弁」など複数の正字に対応する漢字では、[文脈に応じて字形が決まります](contextual-forms.md)。書き手が字形を指定できる字は、[異体字シーケンスの一覧](ivs.md)で確認できます。
 
+Mac版Wordで「弁別」と「花弁」の「弁」が同じ形になる場合は、[文脈による字形選択を有効にします](contextual-forms.md#mac版wordで文脈による字形選択を有効にする)。
+
 ## Webページを青磁で読む
 
 ChromeやFirefoxでは、インストールしたフォントを既定フォントに指定できます。この設定は、ブラウザの既定フォントに任せた箇所に適用されます。サイト側でフォントの指定がある箇所は、そのフォントで表示される場合があります。 [Chromeの設定](https://support.google.com/chrome/answer/96810?hl=ja)・[Firefoxの設定](https://support.mozilla.org/ja/kb/change-fonts-and-colors-websites-use)
