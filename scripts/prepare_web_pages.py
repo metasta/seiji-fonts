@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-from build_webfonts import FAMILIES, VERSION, WEIGHTS, build_bundle, sha256
+from build_webfonts import FAMILIES, VERSION, WEIGHTS, build_bundle, read_release, sha256
 from build_subsets import build_subset_bundle
 from subset_policy import PROFILE, japanese_partitions
 
@@ -173,6 +173,28 @@ def verify_split_references(directory, version):
         raise ValueError("split manifest and published subset files disagree")
 
 
+# The v1.100 ZIP was replaced during deployment. Only README.md and its
+# checksum changed. Permit this exact transition once, never its reverse.
+README_CORRECTION = (
+    "v1.100",
+    "07ca1cbb3dd7d7edaf269f543415c18530a8f9634b8c31f50dc110e9a0ce310e",
+    "83d899037987ffa3461b09895c25937b713ff45dae1b66be676fff5263f021dd",
+)
+
+
+def verify_replacement_sources(archive, version, directory):
+    release = read_release(archive)
+    if release.pop("OFL.txt") != (directory / "OFL.txt").read_bytes():
+        raise ValueError("published license differs from the replacement ZIP")
+    sources = {name: sha256(data) for name, data in release.items()}
+    for name in ("manifest.json", f"{PROFILE}.json"):
+        manifest = json.loads((directory / name).read_text(encoding="utf-8"))
+        faces = manifest["fonts"]
+        if (manifest["version"] != version or len(faces) != len(sources)
+                or {f["source"]: f["source_sha256"] for f in faces} != sources):
+            raise ValueError(f"published sources differ from the replacement ZIP: {name}")
+
+
 def prepare(archive, version, output, base_url, snapshot, mode="split"):
     if mode not in MODES:
         raise ValueError("expected delivery mode split or full")
@@ -185,9 +207,13 @@ def prepare(archive, version, output, base_url, snapshot, mode="split"):
     releases_dir = web / "releases"
     archive_hash = sha256(archive.read_bytes())
     if version in prior:
-        if prior[version]["archive_sha256"] != archive_hash:
+        previous_hash = prior[version]["archive_sha256"]
+        if previous_hash != archive_hash and (version, previous_hash, archive_hash) != README_CORRECTION:
             raise ValueError(f"the published release archive has changed: {version}")
         restore_version(base_url, releases_dir, version, prior[version])
+        if previous_hash != archive_hash:
+            verify_replacement_sources(archive, version, releases_dir / version)
+            print(f"{version}: verified README correction against published OTF hashes and license")
     else:
         build_bundle(archive, version, releases_dir)
     directory = releases_dir / version

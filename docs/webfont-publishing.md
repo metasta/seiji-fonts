@@ -23,6 +23,23 @@ GitHubの **Actions → Publish Web Fonts → Run workflow** を開きます。�
 
 GitHub Pagesには現在の版と直近の配信版2つまでを残します。以前のCSSがキャッシュに残る場合も、この範囲の版なら参照先を取得できます。公開後は自動更新と同じ項目を確認します。
 
+## 1.100の配信目録を修復する
+
+1.100のWebフォントの生成中に、配布ZIPのREADMEと `SHA256SUMS` を更新しました。このため、[配信目録](https://metasta.github.io/seiji-fonts/web/latest.json)に記録したZIPのハッシュと、[リリース](https://github.com/metasta/seiji-fonts/releases/tag/v1.100)にあるZIPのハッシュに差が生じました。この差が残る間は、紹介ページの更新時に配布版との照合でエラーになります。
+
+配信目録の `version` が `v1.100` で、`releases` の `v1.100` にある `archive_sha256` が下表の「修復前」の値なら、次の手順で修復できます。「修復後」の値なら再実行は不要です。
+
+| 配信目録 | 配布ZIPのSHA-256 |
+| --- | --- |
+| 修復前 | `07ca1cbb3dd7d7edaf269f543415c18530a8f9634b8c31f50dc110e9a0ce310e` |
+| 修復後 | `83d899037987ffa3461b09895c25937b713ff45dae1b66be676fff5263f021dd` |
+
+1. 修復用の変更を含む `main` をGitHubにpushします。
+2. **Actions → Publish Web Fonts → Run workflow** で、ブランチに `main`、`tag` に `v1.100`、`mode` に `split` を指定します。**`initial_snapshot` はオフ**のまま実行します。
+3. 配信の完了後に目録を再読み込みし、`archive_sha256` が修復後の値であることを確認します。「文字のつづき」のリポジトリで `./site verify seiji` を実行し、紹介ページと配布版を照合します。
+
+修復の対象は上表の2つのZIPに限ります。配布ZIPのOTF 6本を全収録版・分割版の生成元と照合し、ライセンスと各配信ファイルも確認します。不一致の場合は配信を中止します。修復後も各版のWOFF2とCSSは同じURLで利用できます。
+
 ## 初めて配信するとき
 
 1. リポジトリの **Settings → Pages** で **Source** に **GitHub Actions** を指定します。

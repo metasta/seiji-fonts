@@ -157,6 +157,46 @@ class DeliveryTests(unittest.TestCase):
                     pages.add_subsets(Path('unused.zip'), 'v0.900', target)
             self.assertEqual((target / 'OFL.txt').read_bytes(), b'original')
 
+    def test_readme_correction_preserves_published_files_and_rejects_other_changes(self):
+        version, before, after = 'v1.100', sha256(b'first'), sha256(b'corrected')
+        files = {**full_bundle(), **split_bundle(version)}
+        split = f'{pages.PROFILE}.json'
+        sources = {face['source']: face['source'].encode()
+                   for face in json.loads(files[split])['fonts']}
+        for name in ('manifest.json', split):
+            manifest = json.loads(files[split])
+            for face in manifest['fonts']:
+                face['source_sha256'] = sha256(sources[face['source']])
+            files[name] = json.dumps(manifest).encode()
+        entry = receipt(files, b'first')
+        original = {'schema_version': 2, 'version': version, 'mode': 'split',
+                    'releases': {version: entry}}
+
+        def fetch(base, relative, snapshot=None):
+            if relative == 'latest.json':
+                return json.dumps(original).encode()
+            return files[relative.rsplit('/', 1)[1]]
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pages, 'fetch', side_effect=fetch), \
+                patch.object(pages, 'README_CORRECTION', (version, before, after)), \
+                patch.object(pages, 'read_release', side_effect=lambda _: dict(sources)):
+            root = Path(tmp)
+            archive = root / 'release.zip'
+            archive.write_bytes(b'corrected')
+            sources['OFL.txt'] = files['OFL.txt']
+            pages.prepare(archive, version, root / 'ok', 'https://example.test', 'test')
+            fixed = json.loads((root / 'ok/web/latest.json').read_text())
+            self.assertEqual(fixed['releases'][version]['archive_sha256'], after)
+            self.assertEqual(fixed['releases'][version]['files'], entry['files'])
+            for filename in ('OFL.txt', 'SeijiMincho-Regular.otf'):
+                with patch.dict(sources, {filename: b'different'}), self.assertRaises(ValueError):
+                    pages.prepare(archive, version, root / filename, 'https://example.test', 'test')
+            for old, new in ((before, b'unknown'), (after, b'first'), ('0' * 64, b'corrected')):
+                entry['archive_sha256'] = old
+                archive.write_bytes(new)
+                with self.assertRaisesRegex(ValueError, 'archive has changed'):
+                    pages.prepare(archive, version, root / 'rejected', 'https://example.test', 'test')
+
     def test_existing_release_migration_and_rollback(self):
         source = {version: full_bundle() for version in ('v0.900', 'v0.800', 'v0.700')}
         prior = {version: receipt(files) for version, files in source.items()}
