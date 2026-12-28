@@ -27,8 +27,8 @@
 | 台傅 | <img src="dictionary/53f0-5085.svg" width="68" alt="台傅の台を台で表示"> | 宰相の称。 | 『字源』 |
 | 台台 | <img src="dictionary/53f0-53f0.svg" width="68" alt="台台の台を台で表示"> | 打ち解けて喜ぶさま。 | 『字源』 |
 | 台司 | <img src="dictionary/53f0-53f8.svg" width="68" alt="台司の台を台で表示"> | 三公の位。 | 『字源』 |
-| 台命 | <img src="dictionary/53f0-547d.svg" width="68" alt="台命の台を台で表示"> | 三公の命令。目上の人の来意を敬って指す語。皇族の命令。 | 『字源』 |
-| 台墨 | <img src="dictionary/53f0-58a8.svg" width="68" alt="台墨の台を台で表示"> | 相手の手紙を敬って指す語。 | 『字源』 |
+| 台命 | <img src="dictionary/53f0-547d.svg" width="68" alt="台命の台を台で表示"> | 三公の命令。目上の人の来意を指す敬語。皇族の命令。 | 『字源』 |
+| 台墨 | <img src="dictionary/53f0-58a8.svg" width="68" alt="台墨の台を台で表示"> | 相手の手紙の敬称。 | 『字源』 |
 | 台安 | <img src="dictionary/53f0-5b89.svg" width="68" alt="台安の台を台で表示"> | — | — |
 | 台宰 | <img src="dictionary/53f0-5bb0.svg" width="68" alt="台宰の台を台で表示"> | 天子を補佐し、百官を統べる大臣。宰相。 | 『字源』 |
 | 台家 | <img src="dictionary/53f0-5bb6.svg" width="68" alt="台家の台を台で表示"> | — | — |
@@ -38,17 +38,17 @@
 | 台席 | <img src="dictionary/53f0-5e2d.svg" width="68" alt="台席の台を台で表示"> | 三公の位。 | 『字源』 |
 | 台弼 | <img src="dictionary/53f0-5f3c.svg" width="68" alt="台弼の台を台で表示"> | 宰相の称。 | 『字源』 |
 | 台星 | <img src="dictionary/53f0-661f.svg" width="68" alt="台星の台を台で表示"> | — | — |
-| 台書 | <img src="dictionary/53f0-66f8.svg" width="68" alt="台書の台を台で表示"> | 相手の手紙を敬って指す語。 | 『字源』 |
+| 台書 | <img src="dictionary/53f0-66f8.svg" width="68" alt="台書の台を台で表示"> | 相手の手紙の敬称。 | 『字源』 |
 | 台槐 | <img src="dictionary/53f0-69d0.svg" width="68" alt="台槐の台を台で表示"> | 三公のこと。 | 『字源』 |
 | 台甫 | <img src="dictionary/53f0-752b.svg" width="68" alt="台甫の台を台で表示"> | 相手の号を尋ねる際の敬称。 | 『字源』 |
 | 台端 | <img src="dictionary/53f0-7aef.svg" width="68" alt="台端の台を台で表示"> | — | — |
-| 台翰 | <img src="dictionary/53f0-7ff0.svg" width="68" alt="台翰の台を台で表示"> | 相手の手紙を敬って指す語。 | 『字源』 |
+| 台翰 | <img src="dictionary/53f0-7ff0.svg" width="68" alt="台翰の台を台で表示"> | 相手の手紙の敬称。 | 『字源』 |
 | 台背 | <img src="dictionary/53f0-80cc.svg" width="68" alt="台背の台を台で表示"> | 老人のこと。 | 『字源』 |
 | 台臨 | <img src="dictionary/53f0-81e8.svg" width="68" alt="台臨の台を台で表示"> | — | — |
 | 台覧 | <img src="dictionary/53f0-89a7.svg" width="68" alt="台覧の台を台で表示"> | 貴人が御覧になること。 | 『字源』 |
 | 台輔 | <img src="dictionary/53f0-8f14.svg" width="68" alt="台輔の台を台で表示"> | 三公、または宰相の称。 | 『字源』 |
 | 台鉉 | <img src="dictionary/53f0-9249.svg" width="68" alt="台鉉の台を台で表示"> | 三公の位。 | 『字源』 |
-| 台階 | <img src="dictionary/53f0-968e.svg" width="68" alt="台階の台を台で表示"> | 三公の位。また、相手の住居を敬って指す語。 | 『字源』 |
+| 台階 | <img src="dictionary/53f0-968e.svg" width="68" alt="台階の台を台で表示"> | 三公の位。また、相手の住居の敬称。 | 『字源』 |
 | 台鼎 | <img src="dictionary/53f0-9f0e.svg" width="68" alt="台鼎の台を台で表示"> | 三公のこと。 | 『字源』 |
 | 天台 | <img src="dictionary/5929-53f0.svg" width="68" alt="天台の台を台で表示"> | — | — |
 
@@ -127,7 +127,7 @@
 | 弁鰓類 | <img src="dictionary/5f01-9c13-985e.svg" width="102" alt="弁鰓類の弁を瓣で表示"> | ハマグリなど、板状のえらを持つ二枚貝の類。 | 『字源』 |
 | 皮弁 | <img src="dictionary/76ae-5f01.svg" width="68" alt="皮弁の弁を瓣で表示"> | — | — |
 | 花弁 | <img src="dictionary/82b1-5f01.svg" width="68" alt="花弁の弁を瓣で表示"> | — | — |
-| 離弁花 | <img src="dictionary/96e2-5f01-82b1.svg" width="102" alt="離弁花の弁を瓣で表示"> | 花びらが一枚ずつ根元から離れた花。 | — |
+| 離弁花 | <img src="dictionary/96e2-5f01-82b1.svg" width="102" alt="離弁花の弁を瓣で表示"> | 個々の花びらが根元から離れた花。 | — |
 
 ### 「辦」と表示する語
 
@@ -223,7 +223,7 @@
 | 芸若 | <img src="dictionary/82b8-82e5.svg" width="68" alt="芸若の芸を芸で表示"> | 芸草と杜若。ともに香草。 | 『字源』 |
 | 芸草 | <img src="dictionary/82b8-8349.svg" width="68" alt="芸草の芸を芸で表示"> | 香草の一種。 | 「芸若」参照 |
 | 芸閣 | <img src="dictionary/82b8-95a3.svg" width="68" alt="芸閣の芸を芸で表示"> | 蔵書のための高殿。 | 『字源』 |
-| 芸香 | <img src="dictionary/82b8-9999.svg" width="68" alt="芸香の芸を芸で表示"> | ヘンルーダ。書物の虫よけにも使った香草。 | 『字源』 |
+| 芸香 | <img src="dictionary/82b8-9999.svg" width="68" alt="芸香の芸を芸で表示"> | ヘンルーダ。書物の虫よけにも利用した香草。 | 『字源』 |
 | 芸黄 | <img src="dictionary/82b8-9ec4.svg" width="68" alt="芸黄の芸を芸で表示"> | 草木が黄ばんでしぼむさま。 | 『字源』 |
 
 <a name="u6b20"></a>
@@ -240,9 +240,9 @@
 | 欠字 | <img src="dictionary/6b20-5b57.svg" width="68" alt="欠字の欠を欠で表示"> | 文章中に不足する字。 | 『字源』 |
 | 欠日 | <img src="dictionary/6b20-65e5.svg" width="68" alt="欠日の欠を欠で表示"> | 外出を忌む日。坎日。 | 『字源』 |
 | 欠申 | <img src="dictionary/6b20-7533.svg" width="68" alt="欠申の欠を欠で表示"> | あくびと伸び。 | 「欠伸」参照 |
-| 欠積 | <img src="dictionary/6b20-7a4d.svg" width="68" alt="欠積の欠を欠で表示"> | 年貢の未納分が積もったもの。 | 『字源』 |
+| 欠積 | <img src="dictionary/6b20-7a4d.svg" width="68" alt="欠積の欠を欠で表示"> | 累積した未納の年貢。 | 『字源』 |
 | 欠缺 | <img src="dictionary/6b20-7f3a.svg" width="68" alt="欠缺の欠を欠で表示"> | 不足すること。 | — |
-| 積欠 | <img src="dictionary/7a4d-6b20.svg" width="68" alt="積欠の欠を欠で表示"> | 年貢の未納分が積もったもの。 | 「欠積」参照 |
+| 積欠 | <img src="dictionary/7a4d-6b20.svg" width="68" alt="積欠の欠を欠で表示"> | 累積した未納の年貢。 | 「欠積」参照 |
 | 逋欠 | <img src="dictionary/900b-6b20.svg" width="68" alt="逋欠の欠を欠で表示"> | 税の滞納。 | — |
 | 虧欠 | <img src="dictionary/8667-6b20.svg" width="68" alt="虧欠の欠を欠で表示"> | 不足すること。 | — |
 
@@ -272,4 +272,4 @@
 
 ## 語義と出典について
 
-[馬酔木明朝の文脈辞書](https://github.com/metasta/asebi-mincho/blob/6c050f6ace1f723542e63660e4d366601543307d/docs/context-dictionary.md)から、青磁にも登録した語の調査記録を引きました。『字源』の語義は登録時の要約です。関連する語から意味を補った場合は、出典欄に参照先を示しました。「肉胆」は『新字源 改訂版』に用例があるとの記録だけで、語義の記録はありません。
+[馬酔木明朝の文脈辞書](https://github.com/metasta/asebi-mincho/blob/6c050f6ace1f723542e63660e4d366601543307d/docs/context-dictionary.md)から、青磁にも登録した語の調査記録を引きました。『字源』の語義は登録時の要約です。関連する語を参考に語義を補足した場合は、出典欄に参照先を示しました。「肉胆」は『新字源 改訂版』に用例があるとの記録だけで、語義の記録はありません。

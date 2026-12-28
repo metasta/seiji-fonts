@@ -24,7 +24,7 @@ macOS版Safariでは、配布ZIPにある[ユーザースタイルシートを�
 
 ## 自分のWebページに青磁を組み込む
 
-[Webフォントの利用方法](webfonts.md)に沿って配信用CSSを読み込みます。読者の端末に青磁をインストールする必要はありません。
+[Webフォントの利用方法](webfonts.md)を参照し、配信用CSSを読み込みます。読者の端末に青磁をインストールする必要はありません。
 
 Safari用CSSに埋め込んだフォントとWeb配信用のWOFF2も、OTFと同じ[SIL Open Font License 1.1](../OFL.txt)で配布します。
 

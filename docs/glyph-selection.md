@@ -4,7 +4,7 @@
 
 ## 3書体に共通する基準
 
-漢字の形は[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)に沿って選びます。一点明朝正字を手本に、[それぞれの書体の素材](sources.md)で同じ筆画の構成を表します。
+漢字の形は[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)をもとに選びます。一点明朝正字を手本に、[それぞれの書体の素材](sources.md)で同じ筆画の構成を表します。
 
 | 書体（Regular） | 国・静 | 走・起 |
 | --- | :---: | :---: |
@@ -20,11 +20,11 @@
 
 | 書体（Regular） | 海・河 | 白・口 |
 | --- | :---: | :---: |
-| 青磁明朝 | <img src="examples/mincho-6d77-6cb3.svg" width="160" alt="海と河のさんずい"> | <img src="examples/mincho-767d-53e3.svg" width="160" alt="白と口の下端"> |
-| 青磁ゴシック | <img src="examples/gothic-6d77-6cb3.svg" width="160" alt="海と河のさんずい"> | <img src="examples/gothic-767d-53e3.svg" width="160" alt="白と口の下端"> |
-| 青磁丸ゴシック | <img src="examples/marugothic-6d77-6cb3.svg" width="160" alt="海と河のさんずい"> | <img src="examples/marugothic-767d-53e3.svg" width="160" alt="白と口の下端"> |
+| 青磁明朝 | <img src="examples/mincho-6d77-6cb3.svg" width="160" alt="海と河の三水"> | <img src="examples/mincho-767d-53e3.svg" width="160" alt="白と口の下端"> |
+| 青磁ゴシック | <img src="examples/gothic-6d77-6cb3.svg" width="160" alt="海と河の三水"> | <img src="examples/gothic-767d-53e3.svg" width="160" alt="白と口の下端"> |
+| 青磁丸ゴシック | <img src="examples/marugothic-6d77-6cb3.svg" width="160" alt="海と河の三水"> | <img src="examples/marugothic-767d-53e3.svg" width="160" alt="白と口の下端"> |
 
-- **青磁ゴシックのさんずい**　「海」「河」の三画目は、左下から右上に跳ね上げます。この画の終筆に当たる右上から、起筆特有の膨らみを取り除きました。
+- **青磁ゴシックの三水（氵）**　「海」「河」の三画目は、左下から右上に跳ね上げます。この画の終筆に当たる右上から、起筆特有の膨らみを取り除きました。
 - **青磁丸ゴシックの下端**　「白」「口」などでは、縦画の下に突き出す部分を取り除き、角に丸みを付けました。その分だけ字が低くなるため、下の横画の位置や字の高さも調整しました。
 
 ## 一つの新字に複数の正字がある場合

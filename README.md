@@ -32,7 +32,7 @@
 
 ### 字形の由来
 
-3書体とも[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)に沿って漢字の形を定めました。
+3書体とも[一点明朝正字の字形選定基準](https://github.com/epistularum/kanji-restoration#正字-criteria)に基づき、漢字の形を定めました。
 
 | 書体 | 漢字の主な素材 | 全角かなの主な素材 |
 | --- | --- | --- |
