@@ -22,7 +22,7 @@ Extract the release ZIP and install the OTF files for the styles and weights you
 
 ### Character coverage
 
-All six fonts cover the full Jōyō and Jinmeiyō kanji lists and all kanji in Levels 1 and 2 of JIS X 0213.
+All six fonts cover the full Jōyō and Jinmeiyō kanji lists and all kanji in Levels 1 through 3 of JIS X 0213.
 
 The fonts include kana, Latin, Greek, Cyrillic, Hangul, punctuation, box drawing characters, kanbun marks, and single-character era names from Meiji through Reiwa.
 
